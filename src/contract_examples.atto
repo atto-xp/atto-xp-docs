@@ -1,0 +1,22 @@
+// Documentation-companion AttoLang module. A reference policy example,
+// not a runtime or an authorization boundary. All examples are fail-closed.
+define module contract_examples as
+  pub fnc abi_v1_supported(int major, int minor): bool {
+    return major == 1 && minor == 0;
+  }
+
+  pub fnc valid_scene_update(bool alive, bool owner_matches,
+                             bool current_generation, int expected_revision,
+                             int current_revision): bool {
+    return alive && owner_matches && current_generation &&
+      expected_revision >= 0 && expected_revision == current_revision;
+  }
+
+  pub fnc self_check(): bool {
+    return abi_v1_supported(1,0) &&
+      !abi_v1_supported(1,2) &&
+      valid_scene_update(true,true,true,3,3) &&
+      !valid_scene_update(true,true,false,3,3) &&
+      !valid_scene_update(true,true,true,2,3);
+  }
+end
