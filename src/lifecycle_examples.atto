@@ -1,0 +1,24 @@
+// AttoLang documentation reference: UI lifecycle transitions are terminal
+// after disposal. Not an actual UIKit/Android View or desktop implementation.
+define module lifecycle_examples as
+  // 0=new, 1=mounted, 2=suspended, 3=disposed.
+  pub fnc valid_transition(int from_state, int to_state): bool {
+    if from_state == 0; then return to_state == 1 || to_state == 3; fi
+    if from_state == 1; then return to_state == 2 || to_state == 3; fi
+    if from_state == 2; then return to_state == 1 || to_state == 3; fi
+    return false;
+  }
+  pub fnc valid_callback(int state, bool generation_current,
+                         bool actor_still_owns_scene): bool {
+    return state == 1 && generation_current &&
+      actor_still_owns_scene;
+  }
+  pub fnc self_check(): bool {
+    return valid_transition(0,1) &&
+      valid_transition(1,2) &&
+      valid_transition(2,3) &&
+      !valid_transition(3,1) &&
+      valid_callback(1,true,true) &&
+      !valid_callback(3,true,true);
+  }
+end

@@ -1,0 +1,14 @@
+name: AttoXP docs reference model
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  docs-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run stage model tests (NOT native or guest)
+        run: node --test tests/*.test.mjs
