@@ -21,3 +21,16 @@ test('zero step, forged stage and wrong level remain denied',()=>{
   assert.equal(checkStageShape(subject('production',4)).classification,
     'NOT_EXECUTED_OR_INVALID');
 });
+
+test('accessor and prototype pollution do not trigger evaluation',()=>{
+  const claim=subject(stages[1],1);let invoked=0;
+  Object.defineProperty(claim,'stage',{enumerable:true,
+    get(){invoked++;return stages[1];}});
+  assert.equal(checkStageShape(claim).classification,'INVALID');
+  assert.equal(invoked,0);
+  assert.equal(checkStageShape(Object.create(subject(stages[1],1))).classification,'INVALID');
+});
+test('extra fields and nonboolean independentReview reject',()=>{
+  assert.equal(checkStageShape({...subject(stages[0],0),extra:true}).classification,'INVALID');
+  assert.equal(checkStageShape({...subject(stages[0],0),independentReview:'true'}).classification,'INVALID');
+});
