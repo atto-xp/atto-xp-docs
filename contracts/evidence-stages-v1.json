@@ -1,0 +1,11 @@
+{
+  "schema": "attolang.atto-xp.evidence-stages/1",
+  "orderedStages": [
+    "reference-model",
+    "abi-link",
+    "atto-guest",
+    "simulator",
+    "physical-device"
+  ],
+  "rule": "Each higher stage needs separate stepful evidence. Shape review alone cannot authenticate."
+}

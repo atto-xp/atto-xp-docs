@@ -1,0 +1,22 @@
+# Evidence and review gates
+
+Every target needs independently verified source commit/tree and fixture digest,
+compiler source and binary digest, linked native artifact digest, CI run attempt,
+stepful job logs with actual test invocations, negative-test case outcomes and
+independent security approval. Every higher stage also retains earlier proof.
+
+Stages must not be conflated:
+
+1. `reference-model`: host-only code executes; no native UI claim.
+2. `abi-link`: compiled and linked real native ABI implementation.
+3. `atto-guest`: compiler-produced `.atto` guest executed through linked ABI.
+4. `simulator`: native app executed in iOS Simulator/Android Emulator.
+5. `physical-device`: signed real hardware run and verified device identity.
+
+The ordinary output of a strict receipt shape check is always
+`REVIEW_REQUIRED`; absence of provenance is `NOT_EXECUTED` or invalid.
+A source-only validator cannot authenticate GitHub or device assertions.
+AttoXP M0 issue: https://github.com/ores-truffle-oreslang/oreslang-platform-conformance/issues/329
+
+Protected main, code-owner independent review and source-export approval must
+be established before sensitive merges or any cross-organization mirroring.

@@ -1,0 +1,27 @@
+{
+  "schema": "attolang.attoxp.counter-wire/1",
+  "wireWidthBytes": 5,
+  "endian": "little",
+  "operand": "i32",
+  "opcodes": {
+    "add": 1,
+    "set": 2,
+    "reset": 3
+  },
+  "maxBatchOps": 256,
+  "maxCounterMagnitude": 1000000,
+  "example": {
+    "operations": [
+      {
+        "opcode": 1,
+        "operand": 40
+      },
+      {
+        "opcode": 1,
+        "operand": 2
+      }
+    ],
+    "expected": 42
+  },
+  "provenance": "REFERENCE_CONTRACT_ONLY"
+}

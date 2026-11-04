@@ -1,0 +1,11 @@
+// Executable documentation reference, not an OS UI adapter.
+define module docs_counter_wire as
+  pub fnc valid_batch(int bytes, int operations): bool {
+    return operations >= 1 && operations <= 256 &&
+      bytes == operations * 5;
+  }
+  pub fnc self_check(): bool {
+    return valid_batch(10,2) && valid_batch(5,1) &&
+      !valid_batch(11,2) && !valid_batch(0,0);
+  }
+end

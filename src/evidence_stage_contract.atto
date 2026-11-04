@@ -1,0 +1,17 @@
+// AttoLang stage-shape oracle, not source/job/device authentication.
+define module evidence_stage_contract as
+  pub fnc valid_stage(int id): bool {
+    return id >= 0 && id <= 4;
+  }
+  pub fnc must_have_guest(int id): bool {
+    return id >= 2 && id <= 4;
+  }
+  pub fnc must_have_device(int id): bool {
+    return id == 4;
+  }
+  pub fnc self_check(): bool {
+    return valid_stage(0) && valid_stage(4) &&
+      !valid_stage(5) && must_have_guest(2) &&
+      !must_have_guest(1) && must_have_device(4);
+  }
+end
