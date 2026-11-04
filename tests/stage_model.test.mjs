@@ -34,3 +34,27 @@ test('extra fields and nonboolean independentReview reject',()=>{
   assert.equal(checkStageShape({...subject(stages[0],0),extra:true}).classification,'INVALID');
   assert.equal(checkStageShape({...subject(stages[0],0),independentReview:'true'}).classification,'INVALID');
 });
+
+test('stage chain rejects skipping required ancestors and sparse job claims',async()=>{
+  const {checkStageChain}=await import('../lib/stage_model.mjs');
+  assert.equal(checkStageChain([
+    subject(stages[0],0),subject(stages[1],1),subject(stages[2],2)
+  ]).classification,'REVIEW_REQUIRED');
+  assert.equal(checkStageChain([
+    subject(stages[0],0),subject(stages[2],2)
+  ]).classification,'INVALID');
+  assert.equal(checkStageChain([
+    subject(stages[0],0),subject(stages[0],0)
+  ]).classification,'INVALID');
+  assert.equal(checkStageChain([
+    subject(stages[0],0),{...subject(stages[1],1),completedSteps:0}
+  ]).classification,'INVALID');
+});
+test('malicious chain array accessors do not run',async()=>{
+  const {checkStageChain}=await import('../lib/stage_model.mjs');
+  const arr=[subject(stages[0],0)];let invoked=0;
+  Object.defineProperty(arr,0,{enumerable:true,
+    get(){invoked++;return subject(stages[0],0);}});
+  assert.equal(checkStageChain(arr).classification,'INVALID');
+  assert.equal(invoked,0);
+});
