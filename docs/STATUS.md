@@ -10,8 +10,10 @@ the widget displays, and checks a pinned hash of every committed batch. A run wa
 the platform reports the app on screen, and fails if that never happens. Both example
 apps produce the same hash on every platform, so all five commit identical bytes.
 
-The on-screen wait is on `main` everywhere except iOS, where it has passed in
-[atto-xp-ios#4](https://github.com/atto-xp/atto-xp-ios/pull/4) and is waiting to merge.
+The on-screen readiness wait is merged on `main` for all five desktop/mobile
+platforms, including the iOS simulator via
+[atto-xp-ios#4](https://github.com/atto-xp/atto-xp-ios/pull/4).
+This is simulator evidence on iOS, not a physical-device qualification.
 
 | Platform | Widgets | Where it runs | Stage reached |
 | --- | --- | --- | --- |
