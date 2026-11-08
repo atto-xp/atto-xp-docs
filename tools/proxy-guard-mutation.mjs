@@ -1,0 +1,47 @@
+/* Host-only production-source mutation witnesses. Never an attestation. */
+import {strict as assert} from 'node:assert';
+import {spawnSync} from 'node:child_process';
+import {mkdtemp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const sourcePath = fileURLToPath(new URL('../lib/stage_model.mjs', import.meta.url));
+const testPath = fileURLToPath(new URL('../tests/stage_proxy_denial.test.mjs', import.meta.url));
+const original = await readFile(sourcePath, 'utf8');
+const tests = await readFile(testPath, 'utf8');
+const mutants = [
+  {
+    label: 'CLAIM',
+    guard: 'types.isProxy(claim) || ',
+    expectedFailure: 'not ok 1 - untrusted claim proxies are denied before ANY reflection trap'
+  },
+  {
+    label: 'CHAIN',
+    guard: 'types.isProxy(chain) || ',
+    expectedFailure: 'not ok 2 - untrusted chain proxies are denied without array trap execution'
+  }
+];
+
+for (const mutant of mutants) {
+  // Fail closed if the production source moved or the mutation became vacuous.
+  assert.equal(original.split(mutant.guard).length, 2,
+    `expected exactly one live ${mutant.label} source guard`);
+  const directory = await mkdtemp(join(tmpdir(), 'attoxp-proxy-mutant-'));
+  try {
+    await mkdir(join(directory, 'lib'));
+    await mkdir(join(directory, 'tests'));
+    await writeFile(join(directory, 'lib/stage_model.mjs'), original.replace(mutant.guard, ''));
+    await writeFile(join(directory, 'tests/stage_proxy_denial.test.mjs'), tests);
+    const result = spawnSync(process.execPath,
+      ['--test', join(directory, 'tests/stage_proxy_denial.test.mjs')],
+      {encoding: 'utf8', timeout: 15_000});
+    assert.equal(result.error, undefined, `runner error for ${mutant.label}`);
+    assert.notEqual(result.status, 0, `source mutant survived: ${mutant.label}`);
+    assert.ok(result.stdout.includes(mutant.expectedFailure),
+      `expected reflection-trap regression did not fail for ${mutant.label}: ${result.stdout}`);
+    console.log(`ATTOXP_PROXY_${mutant.label}_SOURCE_MUTANT_KILLED=PASS`);
+  } finally {
+    await rm(directory, {recursive: true, force: true});
+  }
+}
