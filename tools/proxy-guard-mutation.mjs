@@ -20,6 +20,18 @@ const mutants = [
     label: 'CHAIN',
     guard: 'types.isProxy(chain) || ',
     expectedFailure: 'not ok 2 - untrusted chain proxies are denied without array trap execution'
+  },
+  {
+    label: 'SYMBOL_CLAIM',
+    guard: 'Reflect.ownKeys(descriptors)',
+    replacement: 'Object.keys(descriptors)',
+    expectedFailure: 'not ok 6 - hidden Symbol field in a claim is rejected without executing an accessor'
+  },
+  {
+    label: 'SYMBOL_CHAIN',
+    guard: 'Reflect.ownKeys(ds)',
+    replacement: 'Object.keys(ds)',
+    expectedFailure: 'not ok 7 - hidden Symbol field in a stage array is rejected before processing claims'
   }
 ];
 
@@ -31,7 +43,7 @@ for (const mutant of mutants) {
   try {
     await mkdir(join(directory, 'lib'));
     await mkdir(join(directory, 'tests'));
-    await writeFile(join(directory, 'lib/stage_model.mjs'), original.replace(mutant.guard, ''));
+    await writeFile(join(directory, 'lib/stage_model.mjs'), original.replace(mutant.guard, mutant.replacement ?? ''));
     await writeFile(join(directory, 'tests/stage_proxy_denial.test.mjs'), tests);
     const result = spawnSync(process.execPath,
       ['--test', join(directory, 'tests/stage_proxy_denial.test.mjs')],
@@ -39,7 +51,7 @@ for (const mutant of mutants) {
     assert.equal(result.error, undefined, `runner error for ${mutant.label}`);
     assert.notEqual(result.status, 0, `source mutant survived: ${mutant.label}`);
     assert.ok(result.stdout.includes(mutant.expectedFailure),
-      `expected reflection-trap regression did not fail for ${mutant.label}: ${result.stdout}`);
+      `expected guard regression did not fail for ${mutant.label}: ${result.stdout}`);
     console.log(`ATTOXP_PROXY_${mutant.label}_SOURCE_MUTANT_KILLED=PASS`);
   } finally {
     await rm(directory, {recursive: true, force: true});

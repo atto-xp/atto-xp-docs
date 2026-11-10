@@ -54,3 +54,23 @@ test('ordinary non-proxy stage chain still remains non-promoting', () => {
     valid(stages[0], 0), valid(stages[1], 1)
   ]).classification, 'REVIEW_REQUIRED');
 });
+
+test('hidden Symbol field in a claim is rejected without executing an accessor', () => {
+  const claim = valid(stages[0], 0);
+  let invoked = 0;
+  Object.defineProperty(claim, Symbol('attacker'), {
+    get() { invoked++; throw Error('symbol accessor executed'); }
+  });
+  assert.equal(checkStageShape(claim).classification, 'INVALID');
+  assert.equal(invoked, 0);
+});
+
+test('hidden Symbol field in a stage array is rejected before processing claims', () => {
+  const chain = [valid(stages[0], 0)];
+  let invoked = 0;
+  Object.defineProperty(chain, Symbol('attacker'), {
+    get() { invoked++; throw Error('symbol accessor executed'); }
+  });
+  assert.equal(checkStageChain(chain).classification, 'INVALID');
+  assert.equal(invoked, 0);
+});
