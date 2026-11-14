@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {stages,checkStageShape} from '../lib/stage_model.mjs';
+import {stages,checkStageShape,nextRequiredStage} from '../lib/stage_model.mjs';
 const subject=(stage,n)=>({stage,completedSteps:2,abiLinked:n>=1,
   compilerGuestRan:n>=2,simulatorRan:n>=3,hardwareRan:n>=4,
   independentReview:false});
