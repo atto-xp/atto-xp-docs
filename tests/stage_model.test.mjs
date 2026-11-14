@@ -50,6 +50,16 @@ test('stage chain rejects skipping required ancestors and sparse job claims',asy
     subject(stages[0],0),{...subject(stages[1],1),completedSteps:0}
   ]).classification,'INVALID');
 });
+test('next required stage never upgrades source-only receipts to release proof',()=>{
+  assert.deepEqual(nextRequiredStage([]),
+    {classification:'NEXT_STAGE',stage:'reference-model'});
+  assert.deepEqual(nextRequiredStage([subject(stages[0],0)]),
+    {classification:'NEXT_STAGE',stage:'abi-link'});
+  assert.deepEqual(nextRequiredStage(stages.map((stage,n)=>subject(stage,n))),
+    {classification:'REVIEW_REQUIRED',stage:null});
+  assert.deepEqual(nextRequiredStage([subject(stages[2],2)]),
+    {classification:'INVALID',stage:null});
+});
 test('malicious chain array accessors do not run',async()=>{
   const {checkStageChain}=await import('../lib/stage_model.mjs');
   const arr=[subject(stages[0],0)];let invoked=0;
