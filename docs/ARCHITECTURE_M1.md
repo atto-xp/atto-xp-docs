@@ -38,7 +38,5 @@ examples, builds, desktop exploration and documentation.
 
 ### Current state
 
-The M1 work is principally host reference and native *admission scaffolds*.
-The Swift/Kotlin render methods intentionally return unsupported; the C
-host models do not mutate platform views. No `.atto` target ABI link or
-native application is established by these sources.
+This describes the M1 security model, which still holds. For what runs today, see
+[ARCHITECTURE.md](ARCHITECTURE.md) and [STATUS.md](STATUS.md).

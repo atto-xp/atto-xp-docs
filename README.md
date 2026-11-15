@@ -2,7 +2,8 @@
 
 Developer documentation, contract examples and security decisions.
 
-**Status:** M0 seed; not a working platform or verified compiler-backed guest.
+**Start here:** [Getting started](docs/GETTING_STARTED.md), [architecture](docs/ARCHITECTURE.md), [status and limits](docs/STATUS.md).
+
 
 ## Scope
 
@@ -19,7 +20,7 @@ Publish and independently review the M0 threat model and public API guidance; ne
 ## Project conventions
 
 - Language: **AttoLang**, source extension `.atto`. Legacy `.ores` and older repository naming remain compatibility concerns outside this seed.
-- Current status: **M0 SOURCE-ONLY / NOT IMPLEMENTED**. Source predicates are reference oracles, not native enforcement, a compiler pass or working UI framework.
+- Status per target, and what is not done: [STATUS.md](https://github.com/atto-xp/atto-xp-docs/blob/main/docs/STATUS.md). `.atto` files under `src/` are still pure policy references unless stated otherwise.
 - Every native mutation must execute on the platform UI thread, after fresh lifecycle/ownership and relevant permission checks. Messages carry serializable values only, never native views or functions.
 - Evidence classes are separate: source/host reference, ABI link, compiler-produced guest, simulator/emulator, and physical device. Zero-step CI is `NOT_EXECUTED`.
 
