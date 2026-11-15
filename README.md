@@ -26,3 +26,7 @@ Publish and independently review the M0 threat model and public API guidance; ne
 ## Tracking and dependencies
 
 See [M0 security and evidence gates](https://github.com/ores-truffle-oreslang/oreslang-platform-conformance/issues/329) and its [draft conformance contract](https://github.com/ores-truffle-oreslang/oreslang-platform-conformance/pull/330). Native and compiler work depends on existing AttoLang LLVM, Java/GraalVM, Wasm, .NET and Forge repositories; this repository does not fork a compiler. Cross-organization copying of private code is not authorized merely by linking these resources.
+
+## Native dispatch lifetime
+
+The [native callback quiescence contract](docs/NATIVE_DISPATCH_LIFETIME.md) documents shutdown ordering and platform-specific regression requirements for iOS, Android and desktop. It is a proposed release gate, not evidence of passing native guest/device tests.
