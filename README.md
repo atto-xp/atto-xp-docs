@@ -27,3 +27,8 @@ Publish and independently review the M0 threat model and public API guidance; ne
 ## Tracking and dependencies
 
 See [M0 security and evidence gates](https://github.com/ores-truffle-oreslang/oreslang-platform-conformance/issues/329) and its [draft conformance contract](https://github.com/ores-truffle-oreslang/oreslang-platform-conformance/pull/330). Native and compiler work depends on existing AttoLang LLVM, Java/GraalVM, Wasm, .NET and Forge repositories; this repository does not fork a compiler. Cross-organization copying of private code is not authorized merely by linking these resources.
+
+
+## Mobile native backend boundaries
+
+See [mobile runtime, bridge and evidence](docs/MOBILE_RUNTIME_BACKENDS.md) and the machine-readable [mobile targets contract](contracts/mobile-targets-v1.json). This separates working LLVM iOS/Android simulator paths from proposed Java/ART compatibility and unverified physical-device/actor support.

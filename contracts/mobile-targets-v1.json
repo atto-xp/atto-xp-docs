@@ -1,0 +1,41 @@
+{
+  "contract_version": 1,
+  "language": "AttoLang",
+  "abi": "value-only-c11-ui-intent",
+  "platform_contract": "atto-lang/atto-platform.mobile",
+  "actors": {"general_backend_lowering": "not_executed", "background_actor_ui_delivery": "not_executed"},
+  "targets": [
+    {
+      "name": "ios-simulator-arm64",
+      "execution_backend": "LLVM-AOT",
+      "host": "Swift/UIKit/C",
+      "last_reported_stage": "simulator",
+      "physical_device_verified": false,
+      "release_signing_implemented": false
+    },
+    {
+      "name": "android-emulator-x86_64",
+      "execution_backend": "LLVM-AOT",
+      "host": "Kotlin/Android-Views/JNI/C",
+      "last_reported_stage": "simulator",
+      "physical_device_verified": false,
+      "release_signing_implemented": false
+    },
+    {
+      "name": "android-arm64-v8a",
+      "execution_backend": "LLVM-AOT",
+      "host": "Kotlin/Android-Views/JNI/C",
+      "last_reported_stage": "build_only",
+      "physical_device_verified": false,
+      "release_signing_implemented": false
+    },
+    {
+      "name": "android-art-java",
+      "execution_backend": "Java/ART",
+      "host": "Android-ART",
+      "last_reported_stage": "not_executed",
+      "physical_device_verified": false,
+      "release_signing_implemented": false
+    }
+  ]
+}
