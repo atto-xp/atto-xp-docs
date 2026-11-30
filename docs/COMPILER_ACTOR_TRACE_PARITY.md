@@ -1,19 +1,25 @@
-# Compiler actor-trace parity baseline (2026-11-29)
+# Compiler actor-trace parity baseline (2026-11-30)
 
-This is a pinned source audit, not an execution receipt or a runtime-support matrix. The eight compiler repositories below expose the same Git blob for the finite lifecycle reference oracle. Six also expose the identical checker blob at `tests/check_actor_trace_v2.py`; Java and LLVM checker path/blob verification was not completed in this audit. This document does not claim that compiler-produced actors or native AttoXP adapters emit complete conforming traces.
+Pinned source audit, not an execution receipt or runtime-support matrix. All eight repositories expose byte-identical lifecycle reference model and checker files at the following commits. Their common Git blob IDs are respectively `fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8` and `02a42b5781947b87af0ee868aab177031d48d41a`. No claim is made that compiler-produced actors or AttoXP native adapters emit complete conforming traces.
 
-| Backend | Pinned commit and model file | Model Git blob |
+| Backend | Pinned commit and lifecycle model | Checker path |
 | --- | --- | --- |
-| java | [`679ca441d2b4`](https://github.com/atto-lang/atto-source.java/blob/679ca441d2b4f964d93cc0fd1a798a991fba6cd4/tests/actor_trace_lifecycle_model.py) | `fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8` |
-| rs | [`24c45aaac1d9`](https://github.com/atto-lang/atto-source.rs/blob/24c45aaac1d90b1d565c1e8afcc27609d3023e38/tests/actor_trace_lifecycle_model.py) | `fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8` |
-| llvm | [`18b81eb491b5`](https://github.com/atto-lang/atto-source.llvm/blob/18b81eb491b50509aff28e29bc64e624d2c43ede/tests/actor_trace_lifecycle_model.py) | `fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8` |
-| forge | [`124e303eda87`](https://github.com/atto-lang/atto-source.forge/blob/124e303eda87b80a972af822760af7ed17c78060/tests/actor_trace_lifecycle_model.py) | `fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8` |
-| wasm | [`c830669b0554`](https://github.com/atto-lang/atto-source.wasm/blob/c830669b0554ff3642633f2520298fe7a527f483/tests/actor_trace_lifecycle_model.py) | `fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8` |
-| net | [`9a4781b66719`](https://github.com/atto-lang/atto-source.net/blob/9a4781b6671971a01c2d520bdfaca7651e239374/tests/actor_trace_lifecycle_model.py) | `fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8` |
-| cranelift | [`0f454568d3ab`](https://github.com/atto-lang/atto-source.cranelift/blob/0f454568d3ab1a509b9635f0551bd314b72cb445/tests/actor_trace_lifecycle_model.py) | `fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8` |
-| js | [`60c94d08e3ba`](https://github.com/atto-lang/atto-source.js/blob/60c94d08e3ba7202bd1ba28dadd397fec257d673/tests/actor_trace_lifecycle_model.py) | `fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8` |
+| java | [`f1698af42b90`](https://github.com/atto-lang/atto-source.java/blob/f1698af42b908058d1ae09957e2c4bf3fe370f8d/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.java/blob/f1698af42b908058d1ae09957e2c4bf3fe370f8d/scripts/check_actor_trace_v2.py) |
+| llvm | [`16a9110eeb59`](https://github.com/atto-lang/atto-source.llvm/blob/16a9110eeb599f28df0319f9dce30742b11cdec5/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.llvm/blob/16a9110eeb599f28df0319f9dce30742b11cdec5/tests/check_actor_trace_v2.py) |
+| rs | [`04c5398c5a99`](https://github.com/atto-lang/atto-source.rs/blob/04c5398c5a99c7dd331b7c449d7715ecd28b3b8a/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.rs/blob/04c5398c5a99c7dd331b7c449d7715ecd28b3b8a/tests/check_actor_trace_v2.py) |
+| forge | [`830018d85320`](https://github.com/atto-lang/atto-source.forge/blob/830018d85320d1c1893c7327fbf6ea11ff341602/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.forge/blob/830018d85320d1c1893c7327fbf6ea11ff341602/tests/check_actor_trace_v2.py) |
+| wasm | [`b9ff9ae774f2`](https://github.com/atto-lang/atto-source.wasm/blob/b9ff9ae774f2ccc1623dce1b23ffecb5a36b55a3/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.wasm/blob/b9ff9ae774f2ccc1623dce1b23ffecb5a36b55a3/tests/check_actor_trace_v2.py) |
+| net | [`5d6bdaf1f373`](https://github.com/atto-lang/atto-source.net/blob/5d6bdaf1f3736827adde32923a6b823d7d25b40b/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.net/blob/5d6bdaf1f3736827adde32923a6b823d7d25b40b/tests/check_actor_trace_v2.py) |
+| cranelift | [`33e23b0e6324`](https://github.com/atto-lang/atto-source.cranelift/blob/33e23b0e6324d36eebe3332ffb9ca5cfab58c514/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.cranelift/blob/33e23b0e6324d36eebe3332ffb9ca5cfab58c514/tests/check_actor_trace_v2.py) |
+| js | [`d879ca4ee147`](https://github.com/atto-lang/atto-source.js/blob/d879ca4ee1475869afaa49d9b4b9a63f3afeb2ab/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.js/blob/d879ca4ee1475869afaa49d9b4b9a63f3afeb2ab/tests/check_actor_trace_v2.py) |
 
-Directly verified checker blob for Rust, Forge, Wasm, .NET, Cranelift and JS: `02a42b5781947b87af0ee868aab177031d48d41a`. The [upstream model scope](https://github.com/atto-lang/atto-source.rs/blob/24c45aaac1d90b1d565c1e8afcc27609d3023e38/contracts/ACTOR_TRACE_LIFECYCLE_MODEL.md) describes 46,080 permutations per execution, including delivery, CONTROL fencing/discard, and write-locked receive, and six negative witnesses. These counts describe the upstream model, not newly executed AttoXP evidence.
+The [upstream model scope](https://github.com/atto-lang/atto-source.rs/blob/04c5398c5a99c7dd331b7c449d7715ecd28b3b8a/contracts/ACTOR_TRACE_LIFECYCLE_MODEL.md) describes 46,080 permutations per execution and six negative witnesses. Counts describe the upstream model, not newly executed AttoXP evidence.
+
+## Related compiler integration
+
+- LLVM #1233, Forge #442 and .NET #463 merged selectable-channel ordering/lifetime changes. This is relevant to asynchronous UI event delivery but does not prove AttoXP adapter FIFO or native guest behavior.
+- Rust #939 qualifies a supported synchronous pipeline scope slice; Java #2155 is check-only ownership work; Wasm #407 is host stdout admission work.
+- Cranelift #311 consolidates experimental linked native scalar AOT; JS #409 exercises a virtual-device lifecycle through generated ESM. Neither establishes AttoXP native actor parity.
 
 ## AttoXP refinement target
 
