@@ -37,7 +37,7 @@
     },
     {
       "backend": "wasm",
-      "commit": "b9ff9ae774f2ccc1623dce1b23ffecb5a36b55a3",
+      "commit": "a74cb1718bfaf72d0cb7f1dec7828c72a62cf274",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "backend": "cranelift",
-      "commit": "52279d14ba20508fdaa7b4cdc3d9c422c19a23f5",
+      "commit": "51a99d54ee831b812dee8631bd9584401d6b9410",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {
