@@ -9,22 +9,22 @@
         {
           "backend": "rs",
           "path": "tests/virtual-hardware/vrtl_admission.atto",
-          "commit": "e8a44e0d961191c5284bcb58d4962b573fe633dd"
+          "commit": "fa44ff5702c66cf2fe2f4abcecdcba637ed4ea0f"
         },
         {
           "backend": "llvm",
           "path": "tests/fixtures/vrtl_admission.atto",
-          "commit": "a6a3dab5652b111c82df627fb246506bdec8d34e"
+          "commit": "27a338d51641108b46ff56d2a276f10c949feefb"
         },
         {
           "backend": "js",
           "path": "tests/vrtl-lifecycle/admission.atto",
-          "commit": "e97a3002fe6551ebc24fccb60245996a9586c924"
+          "commit": "8c8de617c3fa20f6b6112cfe9742678c5c6754c7"
         },
         {
           "backend": "net",
           "path": "contracts/atto-parity-v1/vrtl_admission.atto",
-          "commit": "f350c13cafc48cacd5c891ae4cfbcbcae6e373ce"
+          "commit": "3c8f71e6836a98d33cae3c45c4e7495e5dc6cc9f"
         },
         {
           "backend": "java",
@@ -34,7 +34,7 @@
         {
           "backend": "forge",
           "path": "fixtures/vrtl-lifecycle/admission.atto",
-          "commit": "44a1f3f53755f46ad609f5571c4df6ce8af3edf0"
+          "commit": "603ce9972d10c2133be3a1337573a9abcc86b3c6"
         }
       ]
     },
@@ -50,27 +50,27 @@
         {
           "backend": "llvm",
           "path": "tests/vrtl-lifecycle/lifecycle.atto",
-          "commit": "a6a3dab5652b111c82df627fb246506bdec8d34e"
+          "commit": "27a338d51641108b46ff56d2a276f10c949feefb"
         },
         {
           "backend": "forge",
           "path": "fixtures/vrtl-lifecycle/lifecycle.atto",
-          "commit": "44a1f3f53755f46ad609f5571c4df6ce8af3edf0"
+          "commit": "603ce9972d10c2133be3a1337573a9abcc86b3c6"
         },
         {
           "backend": "js",
           "path": "tests/vrtl-lifecycle/lifecycle.atto",
-          "commit": "e97a3002fe6551ebc24fccb60245996a9586c924"
+          "commit": "8c8de617c3fa20f6b6112cfe9742678c5c6754c7"
         },
         {
           "backend": "net",
           "path": "contracts/atto-parity-v1/vrtl_lifecycle.atto",
-          "commit": "f350c13cafc48cacd5c891ae4cfbcbcae6e373ce"
+          "commit": "3c8f71e6836a98d33cae3c45c4e7495e5dc6cc9f"
         },
         {
           "backend": "rs",
           "path": "tests/virtual-hardware/vrtl_lifecycle.atto",
-          "commit": "e8a44e0d961191c5284bcb58d4962b573fe633dd"
+          "commit": "fa44ff5702c66cf2fe2f4abcecdcba637ed4ea0f"
         }
       ]
     }
