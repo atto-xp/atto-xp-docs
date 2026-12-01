@@ -1,0 +1,36 @@
+name: AttoXP compiler parity lock
+on:
+  pull_request:
+    paths:
+      - 'contracts/compiler-actor-trace-pins-v1.json'
+      - 'docs/COMPILER_ACTOR_TRACE_PARITY.md'
+      - 'tests/compiler-actor-trace-pins.test.mjs'
+      - '.github/workflows/compiler-parity-lock.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'contracts/compiler-actor-trace-pins-v1.json'
+      - 'docs/COMPILER_ACTOR_TRACE_PARITY.md'
+      - 'tests/compiler-actor-trace-pins.test.mjs'
+      - '.github/workflows/compiler-parity-lock.yml'
+permissions:
+  contents: read
+jobs:
+  pin-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source head
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD HEAD^{tree}
+          node --version
+      - name: Execute compiler parity lock regression groups
+        run: node --test tests/compiler-actor-trace-pins.test.mjs
