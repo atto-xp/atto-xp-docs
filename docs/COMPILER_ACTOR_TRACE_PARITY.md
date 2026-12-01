@@ -4,16 +4,16 @@ Pinned source audit, not an execution receipt or runtime-support matrix. All eig
 
 | Backend | Pinned commit and lifecycle model | Checker path |
 | --- | --- | --- |
-| java | [`6953de03272a`](https://github.com/atto-lang/atto-source.java/blob/6953de03272a29e84b600865536b327733ec702c/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.java/blob/6953de03272a29e84b600865536b327733ec702c/scripts/check_actor_trace_v2.py) |
+| java | [`da996dba9d44`](https://github.com/atto-lang/atto-source.java/blob/da996dba9d4448f42c80190d86030123673761ae/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.java/blob/da996dba9d4448f42c80190d86030123673761ae/scripts/check_actor_trace_v2.py) |
 | llvm | [`a6a3dab5652b`](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/check_actor_trace_v2.py) |
-| rs | [`3178f3cd8ac6`](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/tests/check_actor_trace_v2.py) |
-| forge | [`6ad4a1c49b5a`](https://github.com/atto-lang/atto-source.forge/blob/6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.forge/blob/6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f/tests/check_actor_trace_v2.py) |
+| rs | [`e8a44e0d9611`](https://github.com/atto-lang/atto-source.rs/blob/e8a44e0d961191c5284bcb58d4962b573fe633dd/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.rs/blob/e8a44e0d961191c5284bcb58d4962b573fe633dd/tests/check_actor_trace_v2.py) |
+| forge | [`44a1f3f53755`](https://github.com/atto-lang/atto-source.forge/blob/44a1f3f53755f46ad609f5571c4df6ce8af3edf0/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.forge/blob/44a1f3f53755f46ad609f5571c4df6ce8af3edf0/tests/check_actor_trace_v2.py) |
 | wasm | [`b9ff9ae774f2`](https://github.com/atto-lang/atto-source.wasm/blob/b9ff9ae774f2ccc1623dce1b23ffecb5a36b55a3/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.wasm/blob/b9ff9ae774f2ccc1623dce1b23ffecb5a36b55a3/tests/check_actor_trace_v2.py) |
 | net | [`f350c13cafc4`](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/tests/check_actor_trace_v2.py) |
 | cranelift | [`52279d14ba20`](https://github.com/atto-lang/atto-source.cranelift/blob/52279d14ba20508fdaa7b4cdc3d9c422c19a23f5/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.cranelift/blob/52279d14ba20508fdaa7b4cdc3d9c422c19a23f5/tests/check_actor_trace_v2.py) |
 | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/check_actor_trace_v2.py) |
 
-The [upstream model scope](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/contracts/ACTOR_TRACE_LIFECYCLE_MODEL.md) describes 46,080 permutations per execution and six negative witnesses. A fresh [alternate hosted run 46542114899](https://github.com/attopl-co/atto-ci/actions/runs/46542114899) checked all three Git blob IDs and executed the identical model both normally and with optimized Python, requiring 46,080 permutations and six negative witnesses per invocation with identical output. This is MODEL_ONLY; the same three inputs are shared by all eight pins. It is not eight independent native executions.
+The [upstream model scope](https://github.com/atto-lang/atto-source.rs/blob/e8a44e0d961191c5284bcb58d4962b573fe633dd/contracts/ACTOR_TRACE_LIFECYCLE_MODEL.md) describes 46,080 permutations per execution and six negative witnesses. A fresh [alternate hosted run 46542114899](https://github.com/attopl-co/atto-ci/actions/runs/46542114899) checked all three Git blob IDs and executed the identical model both normally and with optimized Python, requiring 46,080 permutations and six negative witnesses per invocation with identical output. This is MODEL_ONLY; the same three inputs are shared by all eight pins. It is not eight independent native executions.
 
 ## Related compiler integration
 
@@ -41,17 +41,29 @@ The [fixture pin matrix](../contracts/virtual-device-fixture-pins-v1.json) track
 
 | Fixture | Backend | Pinned source | Blob |
 | --- | --- | --- | --- |
-| admission | rs | [`3178f3cd8ac6`](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/tests/virtual-hardware/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| admission | rs | [`e8a44e0d9611`](https://github.com/atto-lang/atto-source.rs/blob/e8a44e0d961191c5284bcb58d4962b573fe633dd/tests/virtual-hardware/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | admission | llvm | [`a6a3dab5652b`](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/fixtures/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | admission | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
-| lifecycle | java | [`6953de03272a`](https://github.com/atto-lang/atto-source.java/blob/6953de03272a29e84b600865536b327733ec702c/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
+| lifecycle | java | [`da996dba9d44`](https://github.com/atto-lang/atto-source.java/blob/da996dba9d4448f42c80190d86030123673761ae/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 | lifecycle | llvm | [`a6a3dab5652b`](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
-| lifecycle | forge | [`6ad4a1c49b5a`](https://github.com/atto-lang/atto-source.forge/blob/6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f/fixtures/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
+| lifecycle | forge | [`44a1f3f53755`](https://github.com/atto-lang/atto-source.forge/blob/44a1f3f53755f46ad609f5571c4df6ce8af3edf0/fixtures/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 | lifecycle | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 
 | admission | net | [`f350c13cafc4`](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/contracts/atto-parity-v1/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | lifecycle | net | [`f350c13cafc4`](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/contracts/atto-parity-v1/vrtl_lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 
-The lifecycle fixture is shared by five checked backends; the admission fixture by four. Extend the coverage only after verifying the same source and obtaining separate backend execution evidence.
+| admission | java | [`da996dba9d44`](https://github.com/atto-lang/atto-source.java/blob/da996dba9d4448f42c80190d86030123673761ae/tests/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| admission | forge | [`44a1f3f53755`](https://github.com/atto-lang/atto-source.forge/blob/44a1f3f53755f46ad609f5571c4df6ce8af3edf0/fixtures/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| lifecycle | rs | [`e8a44e0d9611`](https://github.com/atto-lang/atto-source.rs/blob/e8a44e0d961191c5284bcb58d4962b573fe633dd/tests/virtual-hardware/vrtl_lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 
-.NET #470 has landed the matching source fixtures; the exact-head NativeAOT workflow was still queued at this audit. This matrix asserts source identity only, not new executed NativeAOT qualification. Java #2166 and Forge #447 remain proposed branches and are excluded from the main-branch counts.
+Both fixtures are shared by six checked main-branch backends. Extend the coverage only after verifying the same source and obtaining separate backend execution evidence.
+
+.NET #470 has landed the matching source fixtures; the exact-head NativeAOT workflow was still queued at this audit. This matrix asserts source identity only, not new executed NativeAOT qualification. The earlier Java #2166 head was superseded by a current-base integration.
+
+### Fresh scoped guest executions
+
+- [Forge #447](https://github.com/atto-lang/atto-source.forge/pull/447): [alternate run 46556766971](https://github.com/attopl-co/atto-ci/actions/runs/46556766971), exact source head, native compiler build and admission/lifecycle guests passed.
+- [Java #2169](https://github.com/atto-lang/atto-source.java/pull/2169): [alternate run 46557217356](https://github.com/attopl-co/atto-ci/actions/runs/46557217356), exact current-base source head, Maven build and JVM guests passed.
+- [Rust #954](https://github.com/atto-lang/atto-source.rs/pull/954): [alternate run 46557388833](https://github.com/attopl-co/atto-ci/actions/runs/46557388833), exact source head, compiled Wasm guest target including lifecycle matrix passed.
+
+These receipts qualify the respective fixture scope only, not entire backend CI, AttoXP native adapters or full AOT/zero-GC. The lock is still SOURCE_IDENTITY_ONLY for the virtual-device matrix. No independent Wasm runtime-carrier or Cranelift fixture is recorded.
