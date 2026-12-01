@@ -14,12 +14,17 @@
         {
           "backend": "llvm",
           "path": "tests/fixtures/vrtl_admission.atto",
-          "commit": "55a97736afabfb222c0a9f727d747b77d0251c11"
+          "commit": "a6a3dab5652b111c82df627fb246506bdec8d34e"
         },
         {
           "backend": "js",
           "path": "tests/vrtl-lifecycle/admission.atto",
           "commit": "e97a3002fe6551ebc24fccb60245996a9586c924"
+        },
+        {
+          "backend": "net",
+          "path": "contracts/atto-parity-v1/vrtl_admission.atto",
+          "commit": "f350c13cafc48cacd5c891ae4cfbcbcae6e373ce"
         }
       ]
     },
@@ -35,7 +40,7 @@
         {
           "backend": "llvm",
           "path": "tests/vrtl-lifecycle/lifecycle.atto",
-          "commit": "55a97736afabfb222c0a9f727d747b77d0251c11"
+          "commit": "a6a3dab5652b111c82df627fb246506bdec8d34e"
         },
         {
           "backend": "forge",
@@ -46,6 +51,11 @@
           "backend": "js",
           "path": "tests/vrtl-lifecycle/lifecycle.atto",
           "commit": "e97a3002fe6551ebc24fccb60245996a9586c924"
+        },
+        {
+          "backend": "net",
+          "path": "contracts/atto-parity-v1/vrtl_lifecycle.atto",
+          "commit": "f350c13cafc48cacd5c891ae4cfbcbcae6e373ce"
         }
       ]
     }
