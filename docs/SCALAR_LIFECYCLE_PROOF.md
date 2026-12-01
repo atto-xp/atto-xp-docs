@@ -26,3 +26,16 @@ Run `z3 -smt2 formal/scalar-lifecycle.smt2` and require exactly eight
 `unsat` lines followed by three `sat` lines. Unknown, error or unexpected
 output fails the workflow. The local libz3 run matched this exact sequence
 on the model blob 956f3d8563ee94a1ffe5fd216a36a9840fee9383.
+
+## Pinned source-to-model bridge
+
+The companion translator checks the exact public shared fixture's Git blob
+b2e900250142f1d2b0a05d503427c1da5e1d5aec and parses only its first transition
+function (nested integer equality conditionals and literal returns).
+Continuation lowering preserves the stated sequential fallthrough semantics.
+It appends two solver queries: equivalence with the handwritten transition
+for all integer inputs (UNSAT for disagreement), and a nonzero transition
+witness (SAT). The second fixture function is not translated. The small
+translator is trusted code; its correctness is not mechanically proved.
+This is source-to-model checking for the narrow grammar, not a compiler
+refinement proof or a proof of runtime behavior.
