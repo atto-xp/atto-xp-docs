@@ -32,3 +32,7 @@ See [M0 security and evidence gates](https://github.com/ores-truffle-oreslang/or
 ## Mobile native backend boundaries
 
 See [mobile runtime, bridge and evidence](docs/MOBILE_RUNTIME_BACKENDS.md) and the machine-readable [mobile targets contract](contracts/mobile-targets-v1.json). This separates working LLVM iOS/Android simulator paths from proposed Java/ART compatibility and unverified physical-device/actor support.
+
+## Compiler actor trace parity
+
+See [the pinned eight-backend reference audit and AttoXP refinement targets](docs/COMPILER_ACTOR_TRACE_PARITY.md). Shared oracle source identity is not native guest or compiler execution evidence.
