@@ -1,0 +1,80 @@
+; Abstract scalar lifecycle model, not native runtime refinement.
+(set-logic QF_LIA)
+(define-fun valid ((s Int)) Bool (and (<= 1 s) (<= s 3)))
+(define-fun transition ((s Int) (e Int)) Int
+  (ite (and (= s 1) (= e 1)) 2
+    (ite (or (and (= s 1) (= e 3))
+             (and (= s 2) (or (= e 2) (= e 3)))) 3 0)))
+(define-fun step ((s Int) (e Int)) Int
+  (ite (= (transition s e) 0) s (transition s e)))
+(declare-const s Int)
+(declare-const a Int)
+(declare-const b Int)
+(declare-const c Int)
+; O1: accepted transitions remain in the valid state set.
+(push)
+(assert (and (not (= (transition s a) 0)) (not (valid (transition s a)))))
+(check-sat)
+(pop)
+; O2: valid state is preserved by a step, including rejection.
+(push)
+(assert (and (valid s) (not (valid (step s a)))))
+(check-sat)
+(pop)
+; O3: valid state never decreases.
+(push)
+(assert (and (valid s) (< (step s a) s)))
+(check-sat)
+(pop)
+; O4: retired is absorbing for every integer event.
+(push)
+(assert (not (= (step 3 a) 3)))
+(check-sat)
+(pop)
+; O5: out-of-domain event is rejected.
+(push)
+(assert (and (or (< a 1) (> a 3)) (not (= (transition s a) 0))))
+(check-sat)
+(pop)
+; O6: out-of-domain state is rejected.
+(push)
+(assert (and (not (valid s)) (not (= (transition s a) 0))))
+(check-sat)
+(pop)
+; O7: accepted transition strictly increases the rank.
+(push)
+(assert (and (not (= (transition s a) 0)) (<= (transition s a) s)))
+(check-sat)
+(pop)
+; O8: no chain of three accepted transitions exists.
+(push)
+(assert (valid s))
+(assert (not (= (transition s a) 0)))
+(assert (not (= (transition (step s a) b) 0)))
+(assert (not (= (transition (step (step s a) b) c) 0)))
+(check-sat)
+(pop)
+; W1: the stopped -> running -> retired path exists.
+(push)
+(assert (= s 1))
+(assert (= a 1))
+(assert (= b 2))
+(assert (= (step s a) 2))
+(assert (= (step (step s a) b) 3))
+(check-sat)
+(pop)
+; W2: direct retirement exists.
+(push)
+(assert (= s 1))
+(assert (= a 3))
+(assert (= (step s a) 3))
+(check-sat)
+(pop)
+; W3: a rejected event can leave a running state unchanged.
+(push)
+(assert (= s 2))
+(assert (= a 1))
+(assert (= (transition s a) 0))
+(assert (= (step s a) s))
+(check-sat)
+(pop)
