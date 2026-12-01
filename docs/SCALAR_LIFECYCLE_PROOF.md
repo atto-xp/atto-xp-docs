@@ -39,3 +39,5 @@ witness (SAT). The second fixture function is not translated. The small
 translator is trusted code; its correctness is not mechanically proved.
 This is source-to-model checking for the narrow grammar, not a compiler
 refinement proof or a proof of runtime behavior.
+
+A separate test-only mode changes the start transition in memory and requires a SAT disagreement with the unchanged reference. The ordinary path still checks the original Git blob and must prove UNSAT disagreement. The mutant is never written into the pinned source.
