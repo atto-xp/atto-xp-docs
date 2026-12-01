@@ -35,6 +35,11 @@
           "backend": "forge",
           "path": "fixtures/vrtl-lifecycle/admission.atto",
           "commit": "603ce9972d10c2133be3a1337573a9abcc86b3c6"
+        },
+        {
+          "backend": "wasm",
+          "path": "tests/fixtures/vrtl-parity/admission.atto",
+          "commit": "88458d9daedcd8b9dc4ea1a284cbdc6a189d22bf"
         }
       ]
     },
@@ -71,6 +76,11 @@
           "backend": "rs",
           "path": "tests/virtual-hardware/vrtl_lifecycle.atto",
           "commit": "fa44ff5702c66cf2fe2f4abcecdcba637ed4ea0f"
+        },
+        {
+          "backend": "wasm",
+          "path": "tests/fixtures/vrtl-parity/lifecycle.atto",
+          "commit": "88458d9daedcd8b9dc4ea1a284cbdc6a189d22bf"
         }
       ]
     }

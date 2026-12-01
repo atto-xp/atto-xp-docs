@@ -37,7 +37,7 @@
     },
     {
       "backend": "wasm",
-      "commit": "a74cb1718bfaf72d0cb7f1dec7828c72a62cf274",
+      "commit": "88458d9daedcd8b9dc4ea1a284cbdc6a189d22bf",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {

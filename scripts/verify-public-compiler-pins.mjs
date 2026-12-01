@@ -15,7 +15,8 @@ const allowedFixtures={
   llvm:['tests/fixtures/vrtl_admission.atto','tests/vrtl-lifecycle/lifecycle.atto'],
   forge:['fixtures/vrtl-lifecycle/admission.atto','fixtures/vrtl-lifecycle/lifecycle.atto'],
   net:['contracts/atto-parity-v1/vrtl_admission.atto','contracts/atto-parity-v1/vrtl_lifecycle.atto'],
-  js:['tests/vrtl-lifecycle/admission.atto','tests/vrtl-lifecycle/lifecycle.atto']
+  js:['tests/vrtl-lifecycle/admission.atto','tests/vrtl-lifecycle/lifecycle.atto'],
+  wasm:['tests/fixtures/vrtl-parity/admission.atto','tests/fixtures/vrtl-parity/lifecycle.atto']
 };
 const entries=[];
 function add(b,path,blob) {
@@ -42,7 +43,7 @@ for(const f of fixture.fixtures){
     add(b,b.path,f.blob);
   }
 }
-assert.equal(entries.length,36);
+assert.equal(entries.length,38);
 async function verify(e){
   const url='https://raw.githubusercontent.com/atto-lang/atto-source.'+e.backend+'/'+e.commit+'/'+e.path;
   const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(20000)});
