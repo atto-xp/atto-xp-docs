@@ -7,6 +7,7 @@ const blob=createHash('sha1').update('blob '+source.length+'\0').update(source).
 assert.equal(blob,'b2e900250142f1d2b0a05d503427c1da5e1d5aec');
 // Deliberately narrow translator: only the pinned transition function,
 // not the second fixture function or the general AttoLang grammar.
+function translateTransition(source) {
 const text=source.toString('utf8').replace(/\/\/[^\n]*/g,'');
 const end=text.indexOf('pub fnc lifecycle_fixture()');
 assert.ok(end>0);
@@ -61,7 +62,17 @@ function lower(statements,continuation) {
   }
   return out;
 }
-const derived=lower(body,'0');
+return lower(body,'0');
+}
+if (process.argv.includes('--mutation-test')) {
+  const mutant=Buffer.from(source.toString('utf8').replace('if event eq 1 then return 2;', 'if event eq 1 then return 3;'));
+  assert.notDeepEqual(mutant,source);
+  const derived=translateTransition(mutant);
+  const model=readFileSync(new URL('../formal/scalar-lifecycle.smt2',import.meta.url),'utf8');
+  process.stdout.write(model+'\n(push)\n(assert (not (= (transition s a) '+derived+')))\n(check-sat)\n(pop)\n');
+  process.exit(0);
+}
+const derived=translateTransition(source);
 const model=readFileSync(new URL('../formal/scalar-lifecycle.smt2',import.meta.url),'utf8');
 process.stdout.write(model+'\n(push)\n(assert (not (= (transition s a) '+derived+')))\n(check-sat)\n(pop)\n');
 process.stdout.write('(push)\n(assert (not (= '+derived+' 0)))\n(check-sat)\n(pop)\n');
