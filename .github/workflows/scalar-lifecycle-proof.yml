@@ -54,3 +54,11 @@ jobs:
           printf '%s\n' unsat unsat unsat unsat unsat unsat unsat unsat sat sat sat unsat sat > "$RUNNER_TEMP/source-expected.txt"
           diff -u "$RUNNER_TEMP/source-expected.txt" "$RUNNER_TEMP/source-actual.txt"
           cat "$RUNNER_TEMP/source-actual.txt"
+      - name: Require source mutation to break equivalence
+        run: |
+          set -eu
+          node scripts/check-scalar-lifecycle-source.mjs --mutation-test > "$RUNNER_TEMP/mutant.smt2"
+          z3 -smt2 "$RUNNER_TEMP/mutant.smt2" > "$RUNNER_TEMP/mutant-actual.txt"
+          printf '%s\n' unsat unsat unsat unsat unsat unsat unsat unsat sat sat sat sat > "$RUNNER_TEMP/mutant-expected.txt"
+          diff -u "$RUNNER_TEMP/mutant-expected.txt" "$RUNNER_TEMP/mutant-actual.txt"
+          cat "$RUNNER_TEMP/mutant-actual.txt"
