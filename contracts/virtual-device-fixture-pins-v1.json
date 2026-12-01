@@ -9,7 +9,7 @@
         {
           "backend": "rs",
           "path": "tests/virtual-hardware/vrtl_admission.atto",
-          "commit": "3178f3cd8ac673f487a2ffc79fd704cd3729f0c5"
+          "commit": "e8a44e0d961191c5284bcb58d4962b573fe633dd"
         },
         {
           "backend": "llvm",
@@ -25,6 +25,16 @@
           "backend": "net",
           "path": "contracts/atto-parity-v1/vrtl_admission.atto",
           "commit": "f350c13cafc48cacd5c891ae4cfbcbcae6e373ce"
+        },
+        {
+          "backend": "java",
+          "path": "tests/vrtl-lifecycle/admission.atto",
+          "commit": "da996dba9d4448f42c80190d86030123673761ae"
+        },
+        {
+          "backend": "forge",
+          "path": "fixtures/vrtl-lifecycle/admission.atto",
+          "commit": "44a1f3f53755f46ad609f5571c4df6ce8af3edf0"
         }
       ]
     },
@@ -35,7 +45,7 @@
         {
           "backend": "java",
           "path": "tests/vrtl-lifecycle/lifecycle.atto",
-          "commit": "6953de03272a29e84b600865536b327733ec702c"
+          "commit": "da996dba9d4448f42c80190d86030123673761ae"
         },
         {
           "backend": "llvm",
@@ -45,7 +55,7 @@
         {
           "backend": "forge",
           "path": "fixtures/vrtl-lifecycle/lifecycle.atto",
-          "commit": "6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f"
+          "commit": "44a1f3f53755f46ad609f5571c4df6ce8af3edf0"
         },
         {
           "backend": "js",
@@ -56,6 +66,11 @@
           "backend": "net",
           "path": "contracts/atto-parity-v1/vrtl_lifecycle.atto",
           "commit": "f350c13cafc48cacd5c891ae4cfbcbcae6e373ce"
+        },
+        {
+          "backend": "rs",
+          "path": "tests/virtual-hardware/vrtl_lifecycle.atto",
+          "commit": "e8a44e0d961191c5284bcb58d4962b573fe633dd"
         }
       ]
     }

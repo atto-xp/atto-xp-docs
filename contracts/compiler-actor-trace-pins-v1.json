@@ -17,7 +17,7 @@
   "backends": [
     {
       "backend": "java",
-      "commit": "6953de03272a29e84b600865536b327733ec702c",
+      "commit": "da996dba9d4448f42c80190d86030123673761ae",
       "checkerPath": "scripts/check_actor_trace_v2.py"
     },
     {
@@ -27,12 +27,12 @@
     },
     {
       "backend": "rs",
-      "commit": "3178f3cd8ac673f487a2ffc79fd704cd3729f0c5",
+      "commit": "e8a44e0d961191c5284bcb58d4962b573fe633dd",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {
       "backend": "forge",
-      "commit": "6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f",
+      "commit": "44a1f3f53755f46ad609f5571c4df6ce8af3edf0",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {
