@@ -44,16 +44,14 @@ The [fixture pin matrix](../contracts/virtual-device-fixture-pins-v1.json) track
 | admission | rs | [`e8a44e0d9611`](https://github.com/atto-lang/atto-source.rs/blob/e8a44e0d961191c5284bcb58d4962b573fe633dd/tests/virtual-hardware/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | admission | llvm | [`a6a3dab5652b`](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/fixtures/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | admission | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| admission | net | [`f350c13cafc4`](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/contracts/atto-parity-v1/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| admission | java | [`da996dba9d44`](https://github.com/atto-lang/atto-source.java/blob/da996dba9d4448f42c80190d86030123673761ae/tests/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| admission | forge | [`44a1f3f53755`](https://github.com/atto-lang/atto-source.forge/blob/44a1f3f53755f46ad609f5571c4df6ce8af3edf0/fixtures/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | lifecycle | java | [`da996dba9d44`](https://github.com/atto-lang/atto-source.java/blob/da996dba9d4448f42c80190d86030123673761ae/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 | lifecycle | llvm | [`a6a3dab5652b`](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 | lifecycle | forge | [`44a1f3f53755`](https://github.com/atto-lang/atto-source.forge/blob/44a1f3f53755f46ad609f5571c4df6ce8af3edf0/fixtures/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 | lifecycle | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
-
-| admission | net | [`f350c13cafc4`](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/contracts/atto-parity-v1/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | lifecycle | net | [`f350c13cafc4`](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/contracts/atto-parity-v1/vrtl_lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
-
-| admission | java | [`da996dba9d44`](https://github.com/atto-lang/atto-source.java/blob/da996dba9d4448f42c80190d86030123673761ae/tests/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
-| admission | forge | [`44a1f3f53755`](https://github.com/atto-lang/atto-source.forge/blob/44a1f3f53755f46ad609f5571c4df6ce8af3edf0/fixtures/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | lifecycle | rs | [`e8a44e0d9611`](https://github.com/atto-lang/atto-source.rs/blob/e8a44e0d961191c5284bcb58d4962b573fe633dd/tests/virtual-hardware/vrtl_lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 
 Both fixtures are shared by six checked main-branch backends. Extend the coverage only after verifying the same source and obtaining separate backend execution evidence.
