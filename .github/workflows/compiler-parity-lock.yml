@@ -40,5 +40,5 @@ jobs:
           node --version
       - name: Execute compiler parity lock regression groups
         run: node --test tests/compiler-actor-trace-pins.test.mjs tests/virtual-device-fixture-pins.test.mjs
-      - name: Verify 36 pinned public source blob identities without credentials
+      - name: Verify 38 pinned public source blob identities without credentials
         run: node scripts/verify-public-compiler-pins.mjs
