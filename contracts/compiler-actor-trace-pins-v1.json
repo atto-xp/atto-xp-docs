@@ -17,22 +17,22 @@
   "backends": [
     {
       "backend": "java",
-      "commit": "20fc1a9ab58623c058af2c652737db526ac89d92",
+      "commit": "6953de03272a29e84b600865536b327733ec702c",
       "checkerPath": "scripts/check_actor_trace_v2.py"
     },
     {
       "backend": "llvm",
-      "commit": "ba13c9f4dc2acceff33c4905e139f302c56a2d75",
+      "commit": "55a97736afabfb222c0a9f727d747b77d0251c11",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {
       "backend": "rs",
-      "commit": "33829a9df07fb10b2293497bd087c96c4a810a5a",
+      "commit": "3178f3cd8ac673f487a2ffc79fd704cd3729f0c5",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {
       "backend": "forge",
-      "commit": "8a42a0362e9094813342697810cd2e4b25df1664",
+      "commit": "6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {
@@ -42,7 +42,7 @@
     },
     {
       "backend": "net",
-      "commit": "0b905491b1854560274d14d94124eb0466b9ba39",
+      "commit": "8612b26c2475d856e4f4ee84ec1cbd1ba6c5d97a",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "backend": "js",
-      "commit": "c8894b47c7dfd80548715a153064ec9359284fdb",
+      "commit": "e97a3002fe6551ebc24fccb60245996a9586c924",
       "checkerPath": "tests/check_actor_trace_v2.py"
     }
   ]

@@ -1,0 +1,53 @@
+{
+  "schema": "attolang.atto-xp.virtual-device-fixture-pins/1",
+  "evidenceClass": "SOURCE_IDENTITY_ONLY",
+  "fixtures": [
+    {
+      "name": "admission",
+      "blob": "87cbbdcabc55fb25ffda29c54519769fd7f0a339",
+      "backends": [
+        {
+          "backend": "rs",
+          "path": "tests/virtual-hardware/vrtl_admission.atto",
+          "commit": "3178f3cd8ac673f487a2ffc79fd704cd3729f0c5"
+        },
+        {
+          "backend": "llvm",
+          "path": "tests/fixtures/vrtl_admission.atto",
+          "commit": "55a97736afabfb222c0a9f727d747b77d0251c11"
+        },
+        {
+          "backend": "js",
+          "path": "tests/vrtl-lifecycle/admission.atto",
+          "commit": "e97a3002fe6551ebc24fccb60245996a9586c924"
+        }
+      ]
+    },
+    {
+      "name": "lifecycle",
+      "blob": "b2e900250142f1d2b0a05d503427c1da5e1d5aec",
+      "backends": [
+        {
+          "backend": "java",
+          "path": "tests/vrtl-lifecycle/lifecycle.atto",
+          "commit": "6953de03272a29e84b600865536b327733ec702c"
+        },
+        {
+          "backend": "llvm",
+          "path": "tests/vrtl-lifecycle/lifecycle.atto",
+          "commit": "55a97736afabfb222c0a9f727d747b77d0251c11"
+        },
+        {
+          "backend": "forge",
+          "path": "fixtures/vrtl-lifecycle/lifecycle.atto",
+          "commit": "6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f"
+        },
+        {
+          "backend": "js",
+          "path": "tests/vrtl-lifecycle/lifecycle.atto",
+          "commit": "e97a3002fe6551ebc24fccb60245996a9586c924"
+        }
+      ]
+    }
+  ]
+}
