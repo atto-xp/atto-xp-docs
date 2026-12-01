@@ -22,7 +22,7 @@
     },
     {
       "backend": "llvm",
-      "commit": "55a97736afabfb222c0a9f727d747b77d0251c11",
+      "commit": "a6a3dab5652b111c82df627fb246506bdec8d34e",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {
@@ -42,7 +42,7 @@
     },
     {
       "backend": "net",
-      "commit": "8612b26c2475d856e4f4ee84ec1cbd1ba6c5d97a",
+      "commit": "f350c13cafc48cacd5c891ae4cfbcbcae6e373ce",
       "checkerPath": "tests/check_actor_trace_v2.py"
     },
     {

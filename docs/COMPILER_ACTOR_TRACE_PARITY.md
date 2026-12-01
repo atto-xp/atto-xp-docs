@@ -5,11 +5,11 @@ Pinned source audit, not an execution receipt or runtime-support matrix. All eig
 | Backend | Pinned commit and lifecycle model | Checker path |
 | --- | --- | --- |
 | java | [`6953de03272a`](https://github.com/atto-lang/atto-source.java/blob/6953de03272a29e84b600865536b327733ec702c/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.java/blob/6953de03272a29e84b600865536b327733ec702c/scripts/check_actor_trace_v2.py) |
-| llvm | [`55a97736afab`](https://github.com/atto-lang/atto-source.llvm/blob/55a97736afabfb222c0a9f727d747b77d0251c11/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.llvm/blob/55a97736afabfb222c0a9f727d747b77d0251c11/tests/check_actor_trace_v2.py) |
+| llvm | [`a6a3dab5652b`](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/check_actor_trace_v2.py) |
 | rs | [`3178f3cd8ac6`](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/tests/check_actor_trace_v2.py) |
 | forge | [`6ad4a1c49b5a`](https://github.com/atto-lang/atto-source.forge/blob/6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.forge/blob/6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f/tests/check_actor_trace_v2.py) |
 | wasm | [`b9ff9ae774f2`](https://github.com/atto-lang/atto-source.wasm/blob/b9ff9ae774f2ccc1623dce1b23ffecb5a36b55a3/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.wasm/blob/b9ff9ae774f2ccc1623dce1b23ffecb5a36b55a3/tests/check_actor_trace_v2.py) |
-| net | [`8612b26c2475`](https://github.com/atto-lang/atto-source.net/blob/8612b26c2475d856e4f4ee84ec1cbd1ba6c5d97a/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.net/blob/8612b26c2475d856e4f4ee84ec1cbd1ba6c5d97a/tests/check_actor_trace_v2.py) |
+| net | [`f350c13cafc4`](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/tests/check_actor_trace_v2.py) |
 | cranelift | [`52279d14ba20`](https://github.com/atto-lang/atto-source.cranelift/blob/52279d14ba20508fdaa7b4cdc3d9c422c19a23f5/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.cranelift/blob/52279d14ba20508fdaa7b4cdc3d9c422c19a23f5/tests/check_actor_trace_v2.py) |
 | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/check_actor_trace_v2.py) |
 
@@ -42,11 +42,16 @@ The [fixture pin matrix](../contracts/virtual-device-fixture-pins-v1.json) track
 | Fixture | Backend | Pinned source | Blob |
 | --- | --- | --- | --- |
 | admission | rs | [`3178f3cd8ac6`](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/tests/virtual-hardware/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
-| admission | llvm | [`55a97736afab`](https://github.com/atto-lang/atto-source.llvm/blob/55a97736afabfb222c0a9f727d747b77d0251c11/tests/fixtures/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| admission | llvm | [`a6a3dab5652b`](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/fixtures/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | admission | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
 | lifecycle | java | [`6953de03272a`](https://github.com/atto-lang/atto-source.java/blob/6953de03272a29e84b600865536b327733ec702c/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
-| lifecycle | llvm | [`55a97736afab`](https://github.com/atto-lang/atto-source.llvm/blob/55a97736afabfb222c0a9f727d747b77d0251c11/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
+| lifecycle | llvm | [`a6a3dab5652b`](https://github.com/atto-lang/atto-source.llvm/blob/a6a3dab5652b111c82df627fb246506bdec8d34e/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 | lifecycle | forge | [`6ad4a1c49b5a`](https://github.com/atto-lang/atto-source.forge/blob/6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f/fixtures/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 | lifecycle | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
 
-The lifecycle fixture is shared by four checked backends; the admission fixture by three. Extend the coverage only after verifying the same source and obtaining separate backend execution evidence.
+| admission | net | [`f350c13cafc4`](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/contracts/atto-parity-v1/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| lifecycle | net | [`f350c13cafc4`](https://github.com/atto-lang/atto-source.net/blob/f350c13cafc48cacd5c891ae4cfbcbcae6e373ce/contracts/atto-parity-v1/vrtl_lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
+
+The lifecycle fixture is shared by five checked backends; the admission fixture by four. Extend the coverage only after verifying the same source and obtaining separate backend execution evidence.
+
+.NET #470 has landed the matching source fixtures; the exact-head NativeAOT workflow was still queued at this audit. This matrix asserts source identity only, not new executed NativeAOT qualification. Java #2166 and Forge #447 remain proposed branches and are excluded from the main-branch counts.
