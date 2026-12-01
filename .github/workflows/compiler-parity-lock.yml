@@ -7,6 +7,8 @@ on:
       - 'docs/COMPILER_ACTOR_TRACE_PARITY.md'
       - 'tests/compiler-actor-trace-pins.test.mjs'
       - 'tests/virtual-device-fixture-pins.test.mjs'
+      - 'tests/cranelift-fixture-candidate.test.mjs'
+      - 'contracts/cranelift-fixture-candidate-v1.json'
       - 'contracts/virtual-device-fixture-pins-v1.json'
       - '.github/workflows/compiler-parity-lock.yml'
   push:
@@ -17,6 +19,8 @@ on:
       - 'docs/COMPILER_ACTOR_TRACE_PARITY.md'
       - 'tests/compiler-actor-trace-pins.test.mjs'
       - 'tests/virtual-device-fixture-pins.test.mjs'
+      - 'tests/cranelift-fixture-candidate.test.mjs'
+      - 'contracts/cranelift-fixture-candidate-v1.json'
       - 'contracts/virtual-device-fixture-pins-v1.json'
       - '.github/workflows/compiler-parity-lock.yml'
 permissions:
@@ -39,6 +43,6 @@ jobs:
           git rev-parse HEAD HEAD^{tree}
           node --version
       - name: Execute compiler parity lock regression groups
-        run: node --test tests/compiler-actor-trace-pins.test.mjs tests/virtual-device-fixture-pins.test.mjs
+        run: node --test tests/compiler-actor-trace-pins.test.mjs tests/virtual-device-fixture-pins.test.mjs tests/cranelift-fixture-candidate.test.mjs
       - name: Verify 38 pinned public source blob identities without credentials
         run: node scripts/verify-public-compiler-pins.mjs
