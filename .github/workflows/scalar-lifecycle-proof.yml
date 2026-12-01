@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'formal/scalar-lifecycle.smt2'
+      - 'formal/scalar-lifecycle-induction.smt2'
       - 'fixtures/scalar-lifecycle.atto'
       - 'scripts/check-scalar-lifecycle-source.mjs'
       - 'docs/SCALAR_LIFECYCLE_PROOF.md'
@@ -11,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'formal/scalar-lifecycle.smt2'
+      - 'formal/scalar-lifecycle-induction.smt2'
       - 'fixtures/scalar-lifecycle.atto'
       - 'scripts/check-scalar-lifecycle-source.mjs'
       - 'docs/SCALAR_LIFECYCLE_PROOF.md'
@@ -62,3 +64,11 @@ jobs:
           printf '%s\n' unsat unsat unsat unsat unsat unsat unsat unsat sat sat sat sat > "$RUNNER_TEMP/mutant-expected.txt"
           diff -u "$RUNNER_TEMP/mutant-expected.txt" "$RUNNER_TEMP/mutant-actual.txt"
           cat "$RUNNER_TEMP/mutant-actual.txt"
+      - name: Verify inductive accepted-transition budget for arbitrary trace length
+        run: |
+          set -eu
+          cat formal/scalar-lifecycle.smt2 formal/scalar-lifecycle-induction.smt2 > "$RUNNER_TEMP/induction.smt2"
+          z3 -smt2 "$RUNNER_TEMP/induction.smt2" > "$RUNNER_TEMP/induction-actual.txt"
+          printf '%s\n' unsat unsat unsat unsat unsat unsat unsat unsat sat sat sat unsat unsat unsat unsat sat > "$RUNNER_TEMP/induction-expected.txt"
+          diff -u "$RUNNER_TEMP/induction-expected.txt" "$RUNNER_TEMP/induction-actual.txt"
+          cat "$RUNNER_TEMP/induction-actual.txt"
