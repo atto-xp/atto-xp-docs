@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {stages,checkStageShape} from '../lib/stage_model.mjs';
+import {stages,checkStageShape,nextRequiredStage} from '../lib/stage_model.mjs';
 const subject=(stage,n)=>({stage,completedSteps:2,abiLinked:n>=1,
   compilerGuestRan:n>=2,simulatorRan:n>=3,hardwareRan:n>=4,
   independentReview:false});
@@ -57,4 +57,16 @@ test('malicious chain array accessors do not run',async()=>{
     get(){invoked++;return subject(stages[0],0);}});
   assert.equal(checkStageChain(arr).classification,'INVALID');
   assert.equal(invoked,0);
+});
+
+test('reference guidance identifies next stage without authenticating any receipt',()=>{
+  for(let n=0;n<stages.length;n++) {
+    assert.deepEqual(nextRequiredStage(stages.slice(0,n).map((s,i)=>subject(s,i))),
+      {classification:'NEXT_STAGE',stage:stages[n]});
+  }
+  assert.deepEqual(nextRequiredStage(stages.map((s,i)=>subject(s,i))),
+    {classification:'REVIEW_REQUIRED',stage:null});
+  for(const chain of [null,{},[subject(stages[2],2)],Array(1),
+    Object.assign([],{extra:true}),[{...subject(stages[0],0),completedSteps:0}]])
+    assert.deepEqual(nextRequiredStage(chain),{classification:'INVALID',stage:null});
 });
