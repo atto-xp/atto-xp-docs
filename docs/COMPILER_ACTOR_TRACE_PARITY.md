@@ -79,3 +79,7 @@ The parity workflow now retrieves only the allowlisted public fixture/reference 
 ### Wasm32 carrier qualification
 
 [Wasm #412](https://github.com/atto-lang/atto-source.wasm/pull/412) merged both byte-identical fixtures. Its [alternate exact-head run 46564041258](https://github.com/attopl-co/atto-ci/actions/runs/46564041258/job/142358404357) executed five successful steps, building the matching CMake LLVM compiler and executing both Wasm32 guests. The carrier exercises a distinct target path, not an independent compiler implementation. This is scoped upstream guest evidence, not AttoXP adapter or zero-GC qualification.
+
+### Cranelift executed draft (not main)
+
+[Cranelift #319](https://github.com/atto-lang/atto-source.cranelift/pull/319) at `14b9ae8d514fd18ca574b760d68368316ae1562d` has both matching fixture blobs and a [five-step executed alternate receipt](https://github.com/attopl-co/atto-ci/actions/runs/46564246818/job/142359087779), including the 36-case lifecycle matrix. It remains a draft with independent review pending. The [candidate receipt](../contracts/cranelift-fixture-candidate-v1.json) is intentionally separate from the seven-repository main lock. This is trusted scalar guest execution, not AOT or zero-GC certification. The offline candidate test checks metadata consistency, not live review or CI state.
