@@ -41,3 +41,7 @@ This is source-to-model checking for the narrow grammar, not a compiler
 refinement proof or a proof of runtime behavior.
 
 A separate test-only mode changes the start transition in memory and requires a SAT disagreement with the unchanged reference. The ordinary path still checks the original Git blob and must prove UNSAT disagreement. The mutant is never written into the pinned source.
+
+## Induction over arbitrary finite histories
+
+The appended `formal/scalar-lifecycle-induction.smt2` checks base and inductive-step counterexample queries for `0 <= accepted` and `initial + accepted <= state`, with both states valid. Rejected events increment the accepted count by zero; accepted events increment it by one. Thus for any finite history starting at a valid state, accepted transitions are bounded by `3 - initial`, even when arbitrarily many rejected events intervene. A saturated budget cannot accept again. Four UNSAT obligations and one SAT reachable witness are required. This is an inductive invariant of the scalar model, not a proof of concurrent actor execution or liveness.
