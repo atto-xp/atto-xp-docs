@@ -1,0 +1,37 @@
+name: Checked signed quotient model
+on:
+  pull_request:
+    paths: ['formal/checked-signed-quotient.smt2', 'docs/CHECKED_SIGNED_QUOTIENT.md', '.github/workflows/signed-quotient-proof.yml']
+  push:
+    branches: [main]
+    paths: ['formal/checked-signed-quotient.smt2', 'docs/CHECKED_SIGNED_QUOTIENT.md', '.github/workflows/signed-quotient-proof.yml']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source head
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD HEAD^{tree}
+      - name: Install solver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Verify six quotient obligations and three witnesses
+        run: |
+          set -eu
+          z3 -T:60 -smt2 formal/checked-signed-quotient.smt2 > "$RUNNER_TEMP/actual"
+          printf '%s\n' unsat unsat unsat unsat unsat unsat sat sat sat > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
+          cat "$RUNNER_TEMP/actual"
