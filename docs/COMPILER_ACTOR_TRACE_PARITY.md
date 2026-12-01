@@ -4,16 +4,16 @@ Pinned source audit, not an execution receipt or runtime-support matrix. All eig
 
 | Backend | Pinned commit and lifecycle model | Checker path |
 | --- | --- | --- |
-| java | [`20fc1a9ab586`](https://github.com/atto-lang/atto-source.java/blob/20fc1a9ab58623c058af2c652737db526ac89d92/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.java/blob/20fc1a9ab58623c058af2c652737db526ac89d92/scripts/check_actor_trace_v2.py) |
-| llvm | [`ba13c9f4dc2a`](https://github.com/atto-lang/atto-source.llvm/blob/ba13c9f4dc2acceff33c4905e139f302c56a2d75/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.llvm/blob/ba13c9f4dc2acceff33c4905e139f302c56a2d75/tests/check_actor_trace_v2.py) |
-| rs | [`33829a9df07f`](https://github.com/atto-lang/atto-source.rs/blob/33829a9df07fb10b2293497bd087c96c4a810a5a/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.rs/blob/33829a9df07fb10b2293497bd087c96c4a810a5a/tests/check_actor_trace_v2.py) |
-| forge | [`8a42a0362e90`](https://github.com/atto-lang/atto-source.forge/blob/8a42a0362e9094813342697810cd2e4b25df1664/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.forge/blob/8a42a0362e9094813342697810cd2e4b25df1664/tests/check_actor_trace_v2.py) |
+| java | [`6953de03272a`](https://github.com/atto-lang/atto-source.java/blob/6953de03272a29e84b600865536b327733ec702c/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.java/blob/6953de03272a29e84b600865536b327733ec702c/scripts/check_actor_trace_v2.py) |
+| llvm | [`55a97736afab`](https://github.com/atto-lang/atto-source.llvm/blob/55a97736afabfb222c0a9f727d747b77d0251c11/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.llvm/blob/55a97736afabfb222c0a9f727d747b77d0251c11/tests/check_actor_trace_v2.py) |
+| rs | [`3178f3cd8ac6`](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/tests/check_actor_trace_v2.py) |
+| forge | [`6ad4a1c49b5a`](https://github.com/atto-lang/atto-source.forge/blob/6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.forge/blob/6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f/tests/check_actor_trace_v2.py) |
 | wasm | [`b9ff9ae774f2`](https://github.com/atto-lang/atto-source.wasm/blob/b9ff9ae774f2ccc1623dce1b23ffecb5a36b55a3/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.wasm/blob/b9ff9ae774f2ccc1623dce1b23ffecb5a36b55a3/tests/check_actor_trace_v2.py) |
-| net | [`0b905491b185`](https://github.com/atto-lang/atto-source.net/blob/0b905491b1854560274d14d94124eb0466b9ba39/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.net/blob/0b905491b1854560274d14d94124eb0466b9ba39/tests/check_actor_trace_v2.py) |
+| net | [`8612b26c2475`](https://github.com/atto-lang/atto-source.net/blob/8612b26c2475d856e4f4ee84ec1cbd1ba6c5d97a/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.net/blob/8612b26c2475d856e4f4ee84ec1cbd1ba6c5d97a/tests/check_actor_trace_v2.py) |
 | cranelift | [`52279d14ba20`](https://github.com/atto-lang/atto-source.cranelift/blob/52279d14ba20508fdaa7b4cdc3d9c422c19a23f5/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.cranelift/blob/52279d14ba20508fdaa7b4cdc3d9c422c19a23f5/tests/check_actor_trace_v2.py) |
-| js | [`c8894b47c7df`](https://github.com/atto-lang/atto-source.js/blob/c8894b47c7dfd80548715a153064ec9359284fdb/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.js/blob/c8894b47c7dfd80548715a153064ec9359284fdb/tests/check_actor_trace_v2.py) |
+| js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/actor_trace_lifecycle_model.py) | [checker](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/check_actor_trace_v2.py) |
 
-The [upstream model scope](https://github.com/atto-lang/atto-source.rs/blob/33829a9df07fb10b2293497bd087c96c4a810a5a/contracts/ACTOR_TRACE_LIFECYCLE_MODEL.md) describes 46,080 permutations per execution and six negative witnesses. A fresh [alternate hosted run 46542114899](https://github.com/attopl-co/atto-ci/actions/runs/46542114899) checked all three Git blob IDs and executed the identical model both normally and with optimized Python, requiring 46,080 permutations and six negative witnesses per invocation with identical output. This is MODEL_ONLY; the same three inputs are shared by all eight pins. It is not eight independent native executions.
+The [upstream model scope](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/contracts/ACTOR_TRACE_LIFECYCLE_MODEL.md) describes 46,080 permutations per execution and six negative witnesses. A fresh [alternate hosted run 46542114899](https://github.com/attopl-co/atto-ci/actions/runs/46542114899) checked all three Git blob IDs and executed the identical model both normally and with optimized Python, requiring 46,080 permutations and six negative witnesses per invocation with identical output. This is MODEL_ONLY; the same three inputs are shared by all eight pins. It is not eight independent native executions.
 
 ## Related compiler integration
 
@@ -34,3 +34,19 @@ All three reference inputs were matched again at these updated pins. Rust #926, 
 5. Qualify allocation behavior independently: full AOT and zero-GC-capable execution are target requirements, not implications of trace parity. Do not claim JavaScript or any other backend meets these requirements solely because the oracle blob is shared.
 
 Next: define an adapter-to-trace mapping against real runtime events and run the same compiled guest on each target where an actual toolchain and platform adapter are available. Missing backends remain explicitly unqualified. See [mobile execution boundaries](MOBILE_RUNTIME_BACKENDS.md) and [status](STATUS.md).
+
+## Virtual-device fixture source identity
+
+The [fixture pin matrix](../contracts/virtual-device-fixture-pins-v1.json) tracks verified source identity separately from the actor reference model. Missing rows mean not verified in this audit, not unsupported. These are source identities, not AttoXP runtime receipts.
+
+| Fixture | Backend | Pinned source | Blob |
+| --- | --- | --- | --- |
+| admission | rs | [`3178f3cd8ac6`](https://github.com/atto-lang/atto-source.rs/blob/3178f3cd8ac673f487a2ffc79fd704cd3729f0c5/tests/virtual-hardware/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| admission | llvm | [`55a97736afab`](https://github.com/atto-lang/atto-source.llvm/blob/55a97736afabfb222c0a9f727d747b77d0251c11/tests/fixtures/vrtl_admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| admission | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/vrtl-lifecycle/admission.atto) | `87cbbdcabc55fb25ffda29c54519769fd7f0a339` |
+| lifecycle | java | [`6953de03272a`](https://github.com/atto-lang/atto-source.java/blob/6953de03272a29e84b600865536b327733ec702c/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
+| lifecycle | llvm | [`55a97736afab`](https://github.com/atto-lang/atto-source.llvm/blob/55a97736afabfb222c0a9f727d747b77d0251c11/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
+| lifecycle | forge | [`6ad4a1c49b5a`](https://github.com/atto-lang/atto-source.forge/blob/6ad4a1c49b5adc3a0aba9fec458b1b8cc1813e0f/fixtures/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
+| lifecycle | js | [`e97a3002fe65`](https://github.com/atto-lang/atto-source.js/blob/e97a3002fe6551ebc24fccb60245996a9586c924/tests/vrtl-lifecycle/lifecycle.atto) | `b2e900250142f1d2b0a05d503427c1da5e1d5aec` |
+
+The lifecycle fixture is shared by four checked backends; the admission fixture by three. Extend the coverage only after verifying the same source and obtaining separate backend execution evidence.
