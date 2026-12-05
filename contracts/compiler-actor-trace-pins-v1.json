@@ -1,0 +1,59 @@
+{
+  "schema": "attolang.atto-xp.compiler-actor-trace-pins/1",
+  "evidenceClass": "MODEL_ONLY",
+  "inputs": {
+    "model": {
+      "path": "tests/actor_trace_lifecycle_model.py",
+      "blob": "fd0759f4dc2bcbf63b8d4c503ce51c811ce24bb8"
+    },
+    "checker": {
+      "blob": "02a42b5781947b87af0ee868aab177031d48d41a"
+    },
+    "contract": {
+      "path": "contracts/actor-trace-v2.json",
+      "blob": "732cf613c10a49bc75280f31ecfe6559614d4702"
+    }
+  },
+  "backends": [
+    {
+      "backend": "java",
+      "commit": "da996dba9d4448f42c80190d86030123673761ae",
+      "checkerPath": "scripts/check_actor_trace_v2.py"
+    },
+    {
+      "backend": "llvm",
+      "commit": "27a338d51641108b46ff56d2a276f10c949feefb",
+      "checkerPath": "tests/check_actor_trace_v2.py"
+    },
+    {
+      "backend": "rs",
+      "commit": "fa44ff5702c66cf2fe2f4abcecdcba637ed4ea0f",
+      "checkerPath": "tests/check_actor_trace_v2.py"
+    },
+    {
+      "backend": "forge",
+      "commit": "603ce9972d10c2133be3a1337573a9abcc86b3c6",
+      "checkerPath": "tests/check_actor_trace_v2.py"
+    },
+    {
+      "backend": "wasm",
+      "commit": "88458d9daedcd8b9dc4ea1a284cbdc6a189d22bf",
+      "checkerPath": "tests/check_actor_trace_v2.py"
+    },
+    {
+      "backend": "net",
+      "commit": "3c8f71e6836a98d33cae3c45c4e7495e5dc6cc9f",
+      "checkerPath": "tests/check_actor_trace_v2.py"
+    },
+    {
+      "backend": "cranelift",
+      "commit": "51a99d54ee831b812dee8631bd9584401d6b9410",
+      "checkerPath": "tests/check_actor_trace_v2.py"
+    },
+    {
+      "backend": "js",
+      "commit": "8c8de617c3fa20f6b6112cfe9742678c5c6754c7",
+      "checkerPath": "tests/check_actor_trace_v2.py"
+    }
+  ]
+}

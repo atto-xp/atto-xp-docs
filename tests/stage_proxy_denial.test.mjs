@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {checkStageShape, checkStageChain, stages} from '../lib/stage_model.mjs';
+import {checkStageShape, checkStageChain, nextRequiredStage, stages} from '../lib/stage_model.mjs';
 
 const valid = (stage, n) => ({
   stage, completedSteps: 2, abiLinked: n >= 1,
@@ -73,4 +73,15 @@ test('hidden Symbol field in a stage array is rejected before processing claims'
   });
   assert.equal(checkStageChain(chain).classification, 'INVALID');
   assert.equal(invoked, 0);
+});
+
+test('next stage guidance denies proxy arrays without reflection',()=>{
+ const count={traps:0};
+ assert.deepEqual(nextRequiredStage(hostile([],count)),{classification:'INVALID',stage:null});
+ assert.equal(count.traps,0);
+});
+test('empty guidance chain rejects hidden Symbol metadata',()=>{
+ const chain=[];
+ Object.defineProperty(chain,Symbol('extra'),{value:1});
+ assert.deepEqual(nextRequiredStage(chain),{classification:'INVALID',stage:null});
 });

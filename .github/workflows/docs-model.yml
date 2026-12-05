@@ -17,13 +17,9 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Check bounded receipt-stage model refinement and killed source guards
+        run: node formal/stage_chain_model_check.mjs
       - name: Run stage model tests (NOT native or guest)
-        shell: bash
-        run: |
-          set -euo pipefail
-          node --test tests/*.test.mjs
-      - name: Kill Proxy and hidden-Symbol source mutants (host only)
-        shell: bash
-        run: |
-          set -euo pipefail
-          node tools/proxy-guard-mutation.mjs
+        run: node --test tests/*.test.mjs
+      - name: Kill six scoped host reference guards
+        run: node tools/proxy-guard-mutation.mjs
