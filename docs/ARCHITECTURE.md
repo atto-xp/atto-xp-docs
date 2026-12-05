@@ -110,3 +110,8 @@ because it has no trusted caller context; external batches go through
 Repositories share code through checked-in copies under `vendor/attoxp`, pinned by
 `vendor.lock` and `SHA256SUMS`. The repositories are private and a workflow's default
 token cannot read a sibling, so CI cannot fetch them at build time.
+
+
+## Mobile actor integration (contract in progress)
+
+Shared AttoLang mobile target ownership and data-only actor admission lives in [atto-platform.mobile](https://github.com/atto-lang/atto-platform.mobile). See [MOBILE_RUNTIME_BACKENDS.md](MOBILE_RUNTIME_BACKENDS.md) for iOS Swift/UIKit, Android JNI/Views, Java/ART feasibility and explicit current evidence limits. The existing simulator paths do **not** yet execute general background Atto actors.

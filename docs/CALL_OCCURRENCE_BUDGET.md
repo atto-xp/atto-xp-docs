@@ -1,0 +1,3 @@
+# Call occurrence budget model
+
+For a finite acyclic scalar call graph in which each call site executes at most once per invocation, the conservative recurrence is `B(f) = 1 + sum(B(g))` over call occurrences, including duplicates. A trap can stop execution early. Four solver obligations check the three-slot additive composition: positivity, strict increase over each nonnegative child, the unsoundness of collapsing two occurrences of a positive child, and sensitivity to an incremented child summary. One SAT witness describes two calls to a leaf. The general finite-sum recurrence follows by induction over the descending call rank. This is a conditional model, not proof of loop bounds, native instruction counts, elapsed time or allocator/GC behavior. MODEL_ONLY.

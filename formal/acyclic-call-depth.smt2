@@ -1,0 +1,42 @@
+; Abstract nonrecursive call graph rank, not a compiler implementation proof.
+(set-logic QF_LIA)
+(declare-const n Int)
+(declare-const r Int)
+(declare-const child Int)
+(declare-const depth Int)
+(define-fun valid ((size Int) (rank Int) (d Int)) Bool
+  (and (<= 1 size) (<= 0 rank) (< rank size) (<= 1 d) (<= (+ rank d) size)))
+; Entry with depth one fits any admitted rank.
+(push)
+(assert (and (<= 1 n) (<= 0 r) (< r n) (not (valid n r 1))))
+(check-sat)
+(pop)
+; Strictly descending calls preserve the invariant.
+(push)
+(assert (valid n r depth))
+(assert (and (<= 0 child) (< child r)))
+(assert (not (valid n child (+ depth 1))))
+(check-sat)
+(pop)
+; The admitted active call depth cannot exceed the graph size.
+(push)
+(assert (valid n r depth))
+(assert (> depth n))
+(check-sat)
+(pop)
+; Rank zero cannot have a descending callee.
+(push)
+(assert (= r 0))
+(assert (and (<= 0 child) (< child r)))
+(check-sat)
+(pop)
+; Nonvacuity: a chain of two calls is possible in a three-node graph.
+(push)
+(assert (= n 3))
+(assert (= r 2))
+(assert (= child 1))
+(assert (valid n r 1))
+(assert (valid n child 2))
+(assert (valid n 0 3))
+(check-sat)
+(pop)
