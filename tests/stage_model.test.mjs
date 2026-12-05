@@ -70,3 +70,18 @@ test('reference guidance identifies next stage without authenticating any receip
     Object.assign([],{extra:true}),[{...subject(stages[0],0),completedSteps:0}]])
     assert.deepEqual(nextRequiredStage(chain),{classification:'INVALID',stage:null});
 });
+
+test('exhaustive stage guidance only accepts exact prefixes with non-promoting decisions',()=>{
+ let total=0,valid=0;
+ function check(seq){
+   const prefix=seq.every((v,i)=>v===i);
+   const chain=seq.map(i=>subject(stages[i],i));
+   const expected=prefix?(seq.length===stages.length?{classification:'REVIEW_REQUIRED',stage:null}:{classification:'NEXT_STAGE',stage:stages[seq.length]}):{classification:'INVALID',stage:null};
+   assert.deepEqual(nextRequiredStage(chain),expected);
+   total++;if(prefix)valid++;
+   if(seq.length<stages.length)for(let i=0;i<stages.length;i++)check([...seq,i]);
+ }
+ check([]);assert.equal(total,3906);assert.equal(valid,6);
+ assert.deepEqual(nextRequiredStage(Array(1000000000)),{classification:'INVALID',stage:null});
+ console.log('STAGE_GUIDANCE_PREFIX_ORACLE_PASS cases='+total+' valid='+valid);
+});
