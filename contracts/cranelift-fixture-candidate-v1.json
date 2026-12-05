@@ -1,0 +1,28 @@
+{
+  "schema": "attolang.atto-xp.virtual-device-candidate/1",
+  "backend": "cranelift",
+  "classification": "EXECUTED_DRAFT_GUEST_ONLY",
+  "pr": 319,
+  "head": "14b9ae8d514fd18ca574b760d68368316ae1562d",
+  "base": "51a99d54ee831b812dee8631bd9584401d6b9410",
+  "fixtures": [
+    {
+      "name": "admission",
+      "path": "tests/fixtures/vrtl-parity/admission.atto",
+      "blob": "87cbbdcabc55fb25ffda29c54519769fd7f0a339"
+    },
+    {
+      "name": "lifecycle",
+      "path": "tests/fixtures/vrtl-parity/lifecycle.atto",
+      "blob": "b2e900250142f1d2b0a05d503427c1da5e1d5aec"
+    }
+  ],
+  "receipt": {
+    "repo": "attopl-co/atto-ci",
+    "run": 46564246818,
+    "job": 142359087779,
+    "executedSteps": 5,
+    "lifecycleMatrixCases": 36
+  },
+  "mergeQualification": "INDEPENDENT_REVIEW_PENDING"
+}

@@ -50,16 +50,6 @@ test('stage chain rejects skipping required ancestors and sparse job claims',asy
     subject(stages[0],0),{...subject(stages[1],1),completedSteps:0}
   ]).classification,'INVALID');
 });
-test('next required stage never upgrades source-only receipts to release proof',()=>{
-  assert.deepEqual(nextRequiredStage([]),
-    {classification:'NEXT_STAGE',stage:'reference-model'});
-  assert.deepEqual(nextRequiredStage([subject(stages[0],0)]),
-    {classification:'NEXT_STAGE',stage:'abi-link'});
-  assert.deepEqual(nextRequiredStage(stages.map((stage,n)=>subject(stage,n))),
-    {classification:'REVIEW_REQUIRED',stage:null});
-  assert.deepEqual(nextRequiredStage([subject(stages[2],2)]),
-    {classification:'INVALID',stage:null});
-});
 test('malicious chain array accessors do not run',async()=>{
   const {checkStageChain}=await import('../lib/stage_model.mjs');
   const arr=[subject(stages[0],0)];let invoked=0;
@@ -67,4 +57,31 @@ test('malicious chain array accessors do not run',async()=>{
     get(){invoked++;return subject(stages[0],0);}});
   assert.equal(checkStageChain(arr).classification,'INVALID');
   assert.equal(invoked,0);
+});
+
+test('reference guidance identifies next stage without authenticating any receipt',()=>{
+  for(let n=0;n<stages.length;n++) {
+    assert.deepEqual(nextRequiredStage(stages.slice(0,n).map((s,i)=>subject(s,i))),
+      {classification:'NEXT_STAGE',stage:stages[n]});
+  }
+  assert.deepEqual(nextRequiredStage(stages.map((s,i)=>subject(s,i))),
+    {classification:'REVIEW_REQUIRED',stage:null});
+  for(const chain of [null,{},[subject(stages[2],2)],Array(1),
+    Object.assign([],{extra:true}),[{...subject(stages[0],0),completedSteps:0}]])
+    assert.deepEqual(nextRequiredStage(chain),{classification:'INVALID',stage:null});
+});
+
+test('exhaustive stage guidance only accepts exact prefixes with non-promoting decisions',()=>{
+ let total=0,valid=0;
+ function check(seq){
+   const prefix=seq.every((v,i)=>v===i);
+   const chain=seq.map(i=>subject(stages[i],i));
+   const expected=prefix?(seq.length===stages.length?{classification:'REVIEW_REQUIRED',stage:null}:{classification:'NEXT_STAGE',stage:stages[seq.length]}):{classification:'INVALID',stage:null};
+   assert.deepEqual(nextRequiredStage(chain),expected);
+   total++;if(prefix)valid++;
+   if(seq.length<stages.length)for(let i=0;i<stages.length;i++)check([...seq,i]);
+ }
+ check([]);assert.equal(total,3906);assert.equal(valid,6);
+ assert.deepEqual(nextRequiredStage(Array(1000000000)),{classification:'INVALID',stage:null});
+ console.log('STAGE_GUIDANCE_PREFIX_ORACLE_PASS cases='+total+' valid='+valid);
 });

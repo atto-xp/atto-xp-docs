@@ -5,6 +5,21 @@ compiler source and binary digest, linked native artifact digest, CI run attempt
 stepful job logs with actual test invocations, negative-test case outcomes and
 independent security approval. Every higher stage also retains earlier proof.
 
+## Compiler input identity
+
+A release candidate's source identity must cover the complete transitive AttoLang
+import graph, including vendored modules. A digest of only the application
+directory is insufficient when compilation reads sources outside that directory.
+
+The proposed provenance /3 source-graph contract is tracked in
+[Build #24](https://github.com/atto-xp/atto-xp-build/pull/24) and
+[Build issue #14](https://github.com/atto-xp/atto-xp-build/issues/14).
+Until the implementation is integrated and qualified, this is a release
+requirement, not a claim that /3 is available on main. Legacy /1 and /2
+receipts must retain their original evidence class. A compiler binary pin,
+a compiler source pin, and independently authenticated source-to-binary
+provenance are distinct claims.
+
 Stages must not be conflated:
 
 1. `reference-model`: host-only code executes; no native UI claim.
