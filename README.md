@@ -28,7 +28,6 @@ Publish and independently review the M0 threat model and public API guidance; ne
 
 See [M0 security and evidence gates](https://github.com/ores-truffle-oreslang/oreslang-platform-conformance/issues/329) and its [draft conformance contract](https://github.com/ores-truffle-oreslang/oreslang-platform-conformance/pull/330). Native and compiler work depends on existing AttoLang LLVM, Java/GraalVM, Wasm, .NET and Forge repositories; this repository does not fork a compiler. Cross-organization copying of private code is not authorized merely by linking these resources.
 
-
 ## Mobile native backend boundaries
 
 See [mobile runtime, bridge and evidence](docs/MOBILE_RUNTIME_BACKENDS.md) and the machine-readable [mobile targets contract](contracts/mobile-targets-v1.json). This separates working LLVM iOS/Android simulator paths from proposed Java/ART compatibility and unverified physical-device/actor support.
@@ -36,3 +35,6 @@ See [mobile runtime, bridge and evidence](docs/MOBILE_RUNTIME_BACKENDS.md) and t
 ## Compiler actor trace parity
 
 See [the pinned eight-backend reference audit and AttoXP refinement targets](docs/COMPILER_ACTOR_TRACE_PARITY.md). Shared oracle source identity is not native guest or compiler execution evidence.
+## Native dispatch lifetime
+
+The [native callback quiescence contract](docs/NATIVE_DISPATCH_LIFETIME.md) documents shutdown ordering and platform-specific regression requirements for iOS, Android and desktop. It is a proposed release gate, not evidence of passing native guest/device tests.
