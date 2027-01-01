@@ -12,6 +12,10 @@ define module evidence_stage_contract as
   pub fnc self_check(): bool {
     return valid_stage(0) && valid_stage(4) &&
       !valid_stage(5) && must_have_guest(2) &&
-      !must_have_guest(1) && must_have_device(4);
+      !must_have_guest(1) && must_have_device(4) &&
+      !valid_stage(-1) &&
+      must_have_guest(4) &&
+      !must_have_guest(5) &&
+      !must_have_device(3);
   }
 end

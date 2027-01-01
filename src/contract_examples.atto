@@ -17,6 +17,10 @@ define module contract_examples as
       !abi_v1_supported(1,2) &&
       valid_scene_update(true,true,true,3,3) &&
       !valid_scene_update(true,true,false,3,3) &&
-      !valid_scene_update(true,true,true,2,3);
+      !valid_scene_update(true,true,true,2,3) &&
+      !abi_v1_supported(2,0) &&
+      !valid_scene_update(false,true,true,3,3) &&
+      !valid_scene_update(true,false,true,3,3) &&
+      !valid_scene_update(true,true,true,-1,-1);
   }
 end
