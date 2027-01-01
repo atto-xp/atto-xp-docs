@@ -36,12 +36,11 @@ Pinned results:
 | volume, with a slider | 5 | `3293b7c6832af3e4` |
 | theme, with a switch | 5 | `18bee7ff2560da3f` |
 | greeting, with a text field | 5 | `7ab19400602ff7e5` |
-| switch test, written in C | 5 | `18bee7ff2560da3f` |
-| slider test, written in C | 6 | `d809efd4715b48ac` |
+| slider test | 6 | `d809efd4715b48ac` |
 
-The two C tests are in `tests/` in each platform repository. They cover an app that
-refuses a change, and slider values too large for a floating-point number. The switch
-test and the theme app commit the same bytes, so their traces match.
+The slider test is also written in Atto, in `atto-xp-examples/apps/slider`. It covers an
+app that refuses a slider value, and slider values too large for a floating-point number.
+The theme app covers a switch whose change is refused.
 
 ## What protects it
 
