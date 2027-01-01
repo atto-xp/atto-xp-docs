@@ -1,6 +1,6 @@
 # Status
 
-AttoXP is at MVP: three apps written in AttoLang run on real native widgets on five
+AttoXP is at MVP: four apps written in AttoLang run on real native widgets on five
 platforms. It is not ready for production apps; see [the limits](#limits).
 
 ## What runs
@@ -34,12 +34,13 @@ Pinned results:
 | counter | 6 | `58f1557c4d2a2656` |
 | navigation | 5 | `b4754ca0c17b347a` |
 | volume, with a slider | 5 | `3293b7c6832af3e4` |
+| theme, with a switch | 5 | `18bee7ff2560da3f` |
 | switch test, written in C | 5 | `18bee7ff2560da3f` |
 | slider test, written in C | 6 | `d809efd4715b48ac` |
 
 The two C tests are in `tests/` in each platform repository. They cover an app that
-refuses a change, and slider values too large for a floating-point number. No app
-written in AttoLang uses a switch in CI yet.
+refuses a change, and slider values too large for a floating-point number. The switch
+test and the theme app commit the same bytes, so their traces match.
 
 ## What protects it
 
