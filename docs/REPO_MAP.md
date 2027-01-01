@@ -60,5 +60,7 @@ independent.
 When a repo is added, retired, or changes role, update this table in the same
 change. The hygiene guard (`tools/docs_hygiene_guard.rs`,
 `.github/workflows/docs-hygiene-guard.yml`) checks byte-level source hygiene of
-every tracked Markdown file in this repo, including this one; it does not
-check links or prose.
+every tracked Markdown file in this repo, including this one. The link guard
+(`tools/docs_link_guard.rs`, `.github/workflows/docs-link-guard.yml`) checks that
+relative links and their `#anchors` exist. Neither checks prose or links to other
+sites.
