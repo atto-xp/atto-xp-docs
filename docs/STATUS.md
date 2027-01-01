@@ -1,6 +1,6 @@
 # Status
 
-AttoXP is at MVP: four apps written in AttoLang run on real native widgets on five
+AttoXP is at MVP: five apps written in AttoLang run on real native widgets on five
 platforms. It is not ready for production apps; see [the limits](#limits).
 
 ## What runs
@@ -35,6 +35,7 @@ Pinned results:
 | navigation | 5 | `b4754ca0c17b347a` |
 | volume, with a slider | 5 | `3293b7c6832af3e4` |
 | theme, with a switch | 5 | `18bee7ff2560da3f` |
+| greeting, with a text field | 5 | `7ab19400602ff7e5` |
 | switch test, written in C | 5 | `18bee7ff2560da3f` |
 | slider test, written in C | 6 | `d809efd4715b48ac` |
 
@@ -57,8 +58,12 @@ test and the theme app commit the same bytes, so their traces match.
 
 **What apps can do**
 
-- Widgets are column, row, text, button, switch and slider only. There is no text input,
+- Widgets are column, row, text, button, switch, slider and text field only. There is no
   image, list, styling, gesture or navigation-bar support.
+- A text field holds one line of at most 256 bytes, and an app can use at most 16 fields.
+  The host keeps the text. An app can read it and show it in a label, but cannot keep a
+  list of typed text, because its own state is one `i64`. Fields are not for passwords. See
+  [the text field rules](https://github.com/atto-xp/atto-xp-abi/blob/main/docs/TEXT_FIELD.md).
 - A slider holds whole numbers, with at most 1,000,000 steps. It reports its value when
   the user lets go, not during the drag. See
   [the slider rules](https://github.com/atto-xp/atto-xp-abi/blob/main/docs/SLIDER.md).
@@ -90,7 +95,7 @@ test and the theme app commit the same bytes, so their traces match.
 - `vendor.lock` records branch commits, which squash merges remove from `main`. Those
   commits stay reachable through their pull requests.
 - Smoke runs operate the widgets from code. No run uses a real finger, VoiceOver or
-  TalkBack.
+  TalkBack, and no real Japanese or Chinese input method has been tried in a text field.
 - Smoke runs show widgets working, not how they look. Layout has only been inspected in
   the screenshots CI saves, and there are no visual or accessibility tests.
 
