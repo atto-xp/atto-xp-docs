@@ -1,14 +1,14 @@
 # Status
 
-AttoXP is at MVP: two apps written in AttoLang run on real native widgets on five
+AttoXP is at MVP: three apps written in AttoLang run on real native widgets on five
 platforms. It is not ready for production apps; see [the limits](#limits).
 
 ## What runs
 
-Each run clicks real buttons through the widget's own click path, reads back the text
-the widget displays, and checks a pinned hash of every committed batch. A run waits until
-the platform reports the app on screen, and fails if that never happens. Both example
-apps produce the same hash on every platform, so all five commit identical bytes.
+Each run operates the real widgets, reads back what they display, and checks a pinned
+hash of every committed batch. A run waits until the platform reports the app on screen,
+and fails if that never happens. Each app produces the same hash on every platform, so
+all five commit identical bytes.
 
 The on-screen readiness wait is merged on `main` for all five desktop/mobile
 platforms, including the iOS simulator via
@@ -33,6 +33,13 @@ Pinned results:
 | --- | --- | --- |
 | counter | 6 | `58f1557c4d2a2656` |
 | navigation | 5 | `b4754ca0c17b347a` |
+| volume, with a slider | 5 | `3293b7c6832af3e4` |
+| switch test, written in C | 5 | `18bee7ff2560da3f` |
+| slider test, written in C | 6 | `d809efd4715b48ac` |
+
+The two C tests are in `tests/` in each platform repository. They cover an app that
+refuses a change, and slider values too large for a floating-point number. No app
+written in AttoLang uses a switch in CI yet.
 
 ## What protects it
 
@@ -49,8 +56,13 @@ Pinned results:
 
 **What apps can do**
 
-- Widgets are column, row, text and button only. There is no text input, image, list,
-  styling, gesture or navigation-bar support.
+- Widgets are column, row, text, button, switch and slider only. There is no text input,
+  image, list, styling, gesture or navigation-bar support.
+- A slider holds whole numbers, with at most 1,000,000 steps. It reports its value when
+  the user lets go, not during the drag. See
+  [the slider rules](https://github.com/atto-xp/atto-xp-abi/blob/main/docs/SLIDER.md).
+- On Android, each TalkBack step moves a slider by 5% of its range, so it can skip
+  values. Arrow keys move it by one.
 - App state is one `i64`, so anything larger has to be packed into it.
 - A view is at most 128 nodes, 512 bytes of text per node and 256 operations per
   commit. A bigger view stops the app rather than splitting the commit.
@@ -76,6 +88,8 @@ Pinned results:
   current; run `axp vendor sync` after changing a source repository.
 - `vendor.lock` records branch commits, which squash merges remove from `main`. Those
   commits stay reachable through their pull requests.
+- Smoke runs operate the widgets from code. No run uses a real finger, VoiceOver or
+  TalkBack.
 - Smoke runs show widgets working, not how they look. Layout has only been inspected in
   the screenshots CI saves, and there are no visual or accessibility tests.
 
