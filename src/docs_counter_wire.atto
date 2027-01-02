@@ -6,6 +6,8 @@ define module docs_counter_wire as
   }
   pub fnc self_check(): bool {
     return valid_batch(10,2) && valid_batch(5,1) &&
-      !valid_batch(11,2) && !valid_batch(0,0);
+      !valid_batch(11,2) && !valid_batch(0,0) &&
+      valid_batch(1280,256) &&
+      !valid_batch(1285,257);
   }
 end

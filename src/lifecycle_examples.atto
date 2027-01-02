@@ -19,6 +19,14 @@ define module lifecycle_examples as
       valid_transition(2,3) &&
       !valid_transition(3,1) &&
       valid_callback(1,true,true) &&
-      !valid_callback(3,true,true);
+      !valid_callback(3,true,true) &&
+      valid_transition(0,3) &&
+      valid_transition(1,3) &&
+      valid_transition(2,1) &&
+      !valid_transition(0,2) &&
+      !valid_transition(1,1) &&
+      !valid_transition(2,2) &&
+      !valid_callback(1,false,true) &&
+      !valid_callback(1,true,false);
   }
 end
